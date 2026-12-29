@@ -29,7 +29,7 @@ try {
     const url = absolute(repo ? file : '')
     const title = info ? info.title + ' — TrixxLab' : 'TrixxLab — Indie games, creative tools & animation'
     const description = info ? info.summary : 'Play Larsen, try Quackstage for Godot and watch The Last Light. Explore creative projects and follow the latest TrixxLab releases on GitHub.'
-    const image = absolute(repo ? 'partage-' + info.key + '.jpg' : 'partage.jpg?v=2')
+    const image = absolute(repo ? 'partage-' + info.key + '.jpg' : 'partage.jpg?v=3')
     const sharing = [
       '<title>' + escape(title) + '</title>',
       '<meta name="description" content="' + escape(description) + '">',
@@ -39,7 +39,7 @@ try {
       '<meta property="og:description" content="' + escape(description) + '">',
       '<meta property="og:image" content="' + escape(image) + '">',
       '<meta name="twitter:image" content="' + escape(image) + '">',
-      !repo && '<meta name="twitter:image:alt" content="A developer looks up from three screens at a glowing blue wolf in the TrixxLab pixel art studio.">',
+      !repo && '<meta name="twitter:image:alt" content="A developer seen from behind works at three monitors beside a glowing blue wolf in the TrixxLab pixel art studio.">',
       '<meta property="og:image:width" content="1200">',
       '<meta property="og:image:height" content="630">',
       base && '<meta property="og:url" content="' + escape(url) + '">',

@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronUp, Menu, Search, Volume2, VolumeX, X } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { ArrowUpRight, ChevronUp, Menu, Search, X } from 'lucide-react'
 import GitHub from '@primer/octicons-react/MarkGithubIcon'
 import { useData } from './useData'
 import { Modal, profile, projectPath, projectInfo } from './ui'
@@ -9,7 +9,7 @@ import { ProjectModal } from './ProjectModal'
 import { Resources } from './Resources'
 import Finder from './Finder'
 import Lab from './Lab'
-import { playLabCue, type LabCue } from './labSounds'
+import { useSound } from './useSound'
 
 const Game = lazy(() => import('./Game'))
 const menu = [['lab', 'The lab'], ['projects', 'Projects'], ['activity', 'Activity'], ['resources', 'Resources']]
@@ -19,43 +19,6 @@ function Brand() {
     <img width="42" height="42" src="./wolf.svg" alt=""/>
     <span>TRI<span>X</span><span>X</span>LAB</span>
   </a>
-}
-
-function useSound() {
-  const [sound, setSound] = useState(false)
-  const context = useRef<AudioContext | null>(null)
-  useEffect(() => {
-    try { setSound(localStorage.getItem('trixxlab:sound') === 'on') } catch { /* Optional. */ }
-    return () => { void context.current?.close() }
-  }, [])
-  useEffect(() => {
-    function click(event: MouseEvent) {
-      if (!(event.target instanceof Element) || !event.target.closest('button,a') || event.target.closest('.game') || !window.AudioContext) return
-      const ctx = context.current ??= new AudioContext()
-      const cue = event.target.closest<HTMLElement>('[data-cue]')?.dataset.cue
-      if (cue) return playLabCue(ctx, cue as LabCue)
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      const start = ctx.currentTime
-      osc.type = 'triangle'
-      osc.frequency.setValueAtTime(380, start)
-      osc.frequency.exponentialRampToValueAtTime(960, start + 0.06)
-      gain.gain.setValueAtTime(0.048, start)
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.105)
-      osc.connect(gain).connect(ctx.destination)
-      osc.start()
-      osc.stop(start + 0.11)
-    }
-    if (sound) document.addEventListener('click', click)
-    return () => document.removeEventListener('click', click)
-  }, [sound])
-  const label = sound ? 'Mute sound' : 'Enable sound'
-  const toggle = <button className="icon-btn sound-btn" title={label} aria-label={label} aria-pressed={sound}
-    onClick={() => {
-      setSound(!sound)
-      try { localStorage.setItem('trixxlab:sound', sound ? 'off' : 'on') } catch { /* Optional. */ }
-    }}>{sound ? <Volume2 size={20}/> : <VolumeX size={20}/>}</button>
-  return { sound, toggle }
 }
 
 function Header({ audio, expand, find }: { audio: React.ReactNode; expand: () => void; find:()=>void }) {
@@ -80,7 +43,7 @@ function Header({ audio, expand, find }: { audio: React.ReactNode; expand: () =>
       document.removeEventListener('pointerdown', outside)
     }
   }, [])
-  return <header onClick={e => { if (e.target instanceof Element && e.target.closest('a')) setOpen(false) }}>
+  return <header onClick={e => { if (e.target instanceof Element && e.target.closest('a,.audio-control')) setOpen(false) }}>
     <div className="wrap">
       <Brand/>
       <nav id="nav" className={open ? 'open' : ''} aria-label="Main navigation">
@@ -102,7 +65,7 @@ function Header({ audio, expand, find }: { audio: React.ReactNode; expand: () =>
 
 export default function App({ initialProject = '' }: { initialProject?: string }) {
   const { data, now, status, refresh } = useData()
-  const { sound, toggle } = useSound()
+  const { panel, toggle, play } = useSound()
   const [finding, setFinding] = useState(false)
   useEffect(()=>{
     function shortcut(e:KeyboardEvent) {
@@ -146,7 +109,7 @@ export default function App({ initialProject = '' }: { initialProject?: string }
   }
   return <>
     <a className="skip" href="#projects">Skip to projects</a>
-    <Header audio={toggle} expand={expand} find={()=>setFinding(true)}/>
+    <Header audio={panel} expand={expand} find={()=>setFinding(true)}/>
     <main>
       <Lab repos={data.repos} audio={toggle} explore={expand} play={() => setGame(true)} open={open} offline={status === 'offline'}/>
       <FeedStrip activity={data.activity} now={now}/>
@@ -160,7 +123,7 @@ export default function App({ initialProject = '' }: { initialProject?: string }
       <a href="#lab" className="icon-btn" aria-label="Back to top"><ChevronUp/></a>
     </div></footer>
     {finding && <Finder repos={data.repos} close={()=>setFinding(false)} open={open} expand={expand}/>}
-    {game && <Modal title="Circuit Link" close={() => setGame(false)} extra={toggle}><Suspense fallback={<p role="status">Connecting…</p>}><Game sound={sound}/></Suspense></Modal>}
+    {game && <Modal title="Circuit Link" close={() => setGame(false)} extra={toggle}><Suspense fallback={<p role="status">Connecting…</p>}><Game play={play}/></Suspense></Modal>}
     {repo && <ProjectModal {...{ repo, data, now, close, open }}/>}
   </>
 }

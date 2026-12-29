@@ -37,8 +37,8 @@ try {
         width:${stage}px; top:${y}px; left:${x}px; right:auto; clip-path:none;
         mask-image:${fade ? 'linear-gradient(transparent, black 14%, black 82%, transparent)' : 'none'};
       }
-      .lab-playfield .developer .hood { background-position:100% 100% !important }
-      .lab-playfield .developer .hand { background-position:0 0 !important }
+      /* Frame one keeps the developer at the keyboard, facing the monitors. */
+      .lab-playfield .developer i { background-position:0 0 !important }
       .lab-playfield .hologram {transform:scale(${wolf}); transform-origin:50% 97%}
       ${logo ? `
         .lab-playfield.cinema::before {

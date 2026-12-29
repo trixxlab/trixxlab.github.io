@@ -157,7 +157,7 @@ function Studio({ repos, open, play, audio }: Omit<LabProps,'explore'|'offline'>
       }
     }
     function outside(e: PointerEvent) {
-      if (e.target instanceof Element && !e.target.closest('.studio-dialogue,.wolf-touch,.secret-game')) clearPanels()
+      if (e.target instanceof Element && !e.target.closest('.studio-dialogue,.wolf-touch,.secret-game,.audio-control')) clearPanels()
     }
     document.addEventListener('keydown', dismiss)
     document.addEventListener('pointerdown', outside)
@@ -309,7 +309,7 @@ function Studio({ repos, open, play, audio }: Omit<LabProps,'explore'|'offline'>
           <strong><img src="./wolf.svg" width="24" height="24" alt=""/>Lab wolf</strong>
           <p aria-live="polite">{phrases[line]}</p>
           <div>
-            <button onClick={() => setLine((line+1)%phrases.length)}>What else?</button></div>
+            <button data-cue="talk" onClick={() => setLine((line+1)%phrases.length)}>What else?</button></div>
         </>}
       </div>}
       <div className="lab-tools" aria-label="Lab controls" role="group">
@@ -334,12 +334,12 @@ function Studio({ repos, open, play, audio }: Omit<LabProps,'explore'|'offline'>
         </button>
         {big && <a className="save-movie" href="./lab/TrixxLab-loop.mp4?v=2" download="TrixxLab-loop.mp4" title="Download the animated lab (MP4)" aria-label="Download the animated lab (MP4)"><Download size={17}/></a>}
         {big && audio}
-        {!reduced && <button title={pause ? 'Resume animations' : 'Pause animations'}
+        {!reduced && <button data-cue={pause?'on':'off'} title={pause ? 'Resume animations' : 'Pause animations'}
           aria-label={pause ? 'Resume animations' : 'Pause animations'} onClick={() => {
             setPause(!pause)
             try {localStorage.setItem('trixxlab:pause',pause?'no':'yes')} catch { /* Optional. */ }
           }}>{pause ? <Play size={16} fill="currentColor"/> : <Pause size={15} fill="currentColor"/>}</button>}
-        <button className="lab-size" onClick={toggleSize} title={big?'Exit full view':'Expand the lab'} aria-label={big?'Exit full view':'Expand the lab'}>
+        <button data-cue={big?'close':'open'} className="lab-size" onClick={toggleSize} title={big?'Exit full view':'Expand the lab'} aria-label={big?'Exit full view':'Expand the lab'}>
           {big ? <Minimize size={17}/> : <Maximize size={17}/>}
         </button>
       </div>

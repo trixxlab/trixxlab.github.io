@@ -6,6 +6,8 @@
 
 Explore indie games, creative tools and animation from [TrixxLab](https://github.com/trixxlab). Open a monitor to explore a project, talk to the holographic wolf or look for secrets around the desk.
 
+Select the speaker to hear *Pixel Drift* on loop. The arrow next to it opens separate music and sound effect controls. Tap the wolf to say hello or the moon to hear it howl. Audio pauses when you leave the tab.
+
 ## Run locally
 
 Use Node.js 24 and npm.
@@ -26,3 +28,5 @@ Open tabs also check GitHub every four minutes while visible. If GitHub is unava
 ## Credits
 
 The project galleries include material from [Larsen](https://github.com/trixxlab/Larsen), [Quackstage](https://github.com/trixxlab/quackstage) and [The Last Light](https://github.com/trixxlab/last-light-engine). The lab uses Inter, Space Grotesk, IBM Plex Mono, Jersey 10, Lucide and GitHub Octicons. The downloadable sprite pack includes its own license.
+
+The background loop is an edit of *Pixel Drift* supplied by TrixxLab. The wolf greeting and howl were made with Sound. The lab, interface and puzzle effects use Web Audio.

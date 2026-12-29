@@ -77,7 +77,7 @@ export function CopyButton({ value, label = 'Copy link' }: { value: string; labe
   if (status === 'manual') return <label className="manual-copy">Copy this text
     <textarea readOnly value={value} autoFocus onFocus={e => e.currentTarget.select()} />
   </label>
-  return <button className="flat" onClick={async () => {
+  return <button data-cue="copy" className="flat" onClick={async () => {
     try { await navigator.clipboard.writeText(value); setStatus('ok') }
     catch { setStatus('manual') }
   }}>{status === 'ok' ? <Check size={16}/> : <Copy size={16}/>} <span aria-live="polite">{status === 'ok' ? 'Copied!' : label}</span></button>

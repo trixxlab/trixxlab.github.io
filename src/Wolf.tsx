@@ -56,7 +56,11 @@ export default function Wolf({ howl, alert, resting }:Props) {
       // Only start a spontaneous call during a quiet moment. Finish an
       // existing one before responding to another tap on the moon.
       const idle = cycle > lastCycle && !engaged && !rig.tracking
-      if ((moon || idle) && time-rig.howl > 3) rig.howl = time
+      if ((moon || idle) && time-rig.howl > 3) {
+        rig.howl = time
+        // Keep spontaneous calls silent so the background loop stays peaceful.
+        if (moon) node.dispatchEvent(new Event('lab:howl', { bubbles:true }))
+      }
       lastHowl = cues.current.howl
       lastCycle = cycle
       const calling = time-rig.howl < 2.64

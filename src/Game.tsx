@@ -1,3 +1,4 @@
+import type { LabCue } from './labSounds'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, RotateCw, Trophy, LockKeyhole, Grid2X2, Undo2, CircleHelp, X } from 'lucide-react'
 import { levels, nextHint, stateOf, type Circuit } from './circuits'
@@ -67,7 +68,7 @@ function Cable({ mask, turns }: { mask: number; turns: number }) {
   )
 }
 
-export default function Game({ sound }: { sound: boolean }) {
+export default function Game({ play }: { play: (cue: LabCue) => void }) {
   const [run] = useState(loadRun)
   const [records, setRecords] = useState(run.records)
   const [index, setIndex] = useState(run.index)
@@ -78,7 +79,6 @@ export default function Game({ sound }: { sound: boolean }) {
   const [hint, setHint] = useState<number>()
   const board = useRef<HTMLDivElement>(null)
   const advance = useRef<HTMLButtonElement>(null)
-  const audio = useRef<AudioContext | null>(null)
   const level = levels[index]
   const { cells, target, source, cols, minimum, pairs, locked, portals, checkpoints, reverse } = level
   const history = attempts[index]
@@ -115,24 +115,6 @@ export default function Game({ sound }: { sound: boolean }) {
     } catch { /* Session-only play. */ }
   },[records,attempts,index,won,frontier])
 
-  useEffect(() => () => { void audio.current?.close() }, [])
-
-  function buzz(success: boolean) {
-    if (!sound || !window.AudioContext) return
-    const ctx = audio.current ??= new AudioContext()
-    const start = ctx.currentTime
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.type = 'triangle'
-    osc.frequency.setValueAtTime(success ? 320 : 520, start)
-    osc.frequency.exponentialRampToValueAtTime(success ? 1200 : 160, start + (success ? 0.18 : 0.04))
-    gain.gain.setValueAtTime(0.08, start)
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + (success ? 0.36 : 0.08))
-    osc.connect(gain).connect(ctx.destination)
-    osc.start()
-    osc.stop(start + 0.4)
-  }
-
   function update(chain:number[]) {
     setHint(undefined)
     setAttempts(attempts.map((h,i) => i===index ? chain : h))
@@ -146,11 +128,12 @@ export default function Game({ sound }: { sound: boolean }) {
     if (success) {
       const best = records.slice()
       best[index] = Math.min(best[index] || Infinity, moves+1)
-      if (!complete && best.every(Boolean)) setFinale(true)
+      const champion = !complete && best.every(Boolean)
+      if (champion) setFinale(true)
+      play(champion ? 'win' : 'power')
       setRecords(best)
       requestAnimationFrame(() => advance.current?.focus({preventScroll:true}))
-    }
-    buzz(success)
+    } else play('turn')
   }
 
   function start(next:number, restart=false) {
@@ -278,13 +261,13 @@ export default function Game({ sound }: { sound: boolean }) {
           })}
         </div>
         <div className="game-controls">
-          <button onClick={()=>start(index,true)}><RotateCcw size={16}/>Restart</button>
+          <button data-cue="undo" onClick={()=>start(index,true)}><RotateCcw size={16}/>Restart</button>
           {won ? <button ref={advance} className="game-next"
             onClick={()=>complete && index===levels.length-1 ? setFinale(true) : start(complete ? index+1 : frontier)}>
             {complete && index===levels.length-1 ? 'My award' : 'Next level'}<ArrowRight size={16}/>
           </button> : <>
-            <button disabled={!moves} onClick={()=>update(history.slice(0,-1))}><Undo2 size={16}/>Undo</button>
-            <button onClick={e=>{
+            <button data-cue="undo" disabled={!moves} onClick={()=>update(history.slice(0,-1))}><Undo2 size={16}/>Undo</button>
+            <button data-cue="hint" onClick={e=>{
               const next = nextHint(level,clicks)
               setHint(next)
               if (e.detail===0 && next != null) tile(next)?.focus()

@@ -391,7 +391,7 @@ export function Champion({ moves }: { moves: number }) {
         <input type="text" maxLength={20} autoComplete="off" spellCheck={false} value={alias}
           placeholder="Player One" onChange={event => setAlias(event.target.value)}/>
       </label>
-      <button type="button" disabled={state !== 'ready' || saving === 'saving'} onClick={download}>
+      <button data-cue="download" type="button" disabled={state !== 'ready' || saving === 'saving'} onClick={download}>
         {saving === 'done' ? <Check size={18}/> : <Download size={18}/>}
         <span aria-live="polite">{saving === 'done' ? 'PNG ready' : saving === 'saving' ? 'Preparing…' : 'Download PNG'}</span>
       </button>

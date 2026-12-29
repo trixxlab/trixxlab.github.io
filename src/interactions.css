@@ -63,7 +63,7 @@
 }
 .lab-text { position: absolute; inset: 5% 0 auto 43%; display: flex; justify-content: center }
 .studio-message { font-size: 13px; font-weight: 550; padding: 10px 15px; text-align: center; max-width: 93%; line-height: 1.4 }
-.studio-dialogue { width: min(295px,46vw); top: 7%; right: 24%; padding: 15px 17px }
+.studio-dialogue { width: min(295px,46vw); top: 17%; right: 24%; padding: 15px 17px }
 .studio-dialogue strong,.studio-dialogue>div,.studio-dialogue a,.studio-dialogue button { display:flex; align-items:center; gap:8px }
 .studio-dialogue strong { color:var(--cyan); font-family: var(--title); font-size: 15px }
 .studio-dialogue p { margin: 8px 0 12px; font-size: 14px; line-height: 1.5; color: #dde4ff }
@@ -88,7 +88,7 @@
   .lab-tools .switch-program,.lab-tools .secret-game { padding-inline: 8px }
   .lab-text { left: 0; top: 3% }
   .studio-message { padding: 6px 10px; font-size: 12px }
-  .studio-dialogue, .studio-expanded .studio-dialogue { left: 3%; right:auto; top: 8%; width: min(65%,284px); padding: 12px }
+  .studio-dialogue, .studio-expanded .studio-dialogue { left: 3%; right:auto; top: 14%; width: min(65%,284px); padding: 12px }
   .studio-dialogue strong { font-size: 14px }
   .studio-dialogue p { font-size: 13px; margin-block: 6px 10px }
   .studio-dialogue button { padding: 0 9px; font-size: 12px }
@@ -103,6 +103,8 @@
   .lab-tools { gap: 0 }
   .lab-tools button>span { display: none }
   .studio-dialogue button { padding-inline: 7px }
+  .lab-stage:not(:has(dialog)) .studio-dialogue { padding: 8px; width: 67% }
+  .studio-dialogue p { margin-block: 4px 7px; line-height: 1.35 }
 }
 @media (max-aspect-ratio: 16/9) and (min-height: 740px), (max-aspect-ratio: 3/2) and (min-height: 480px) {
   .studio-expanded .lab-tools { bottom: auto; top: calc(100% + 10px) }
