@@ -332,7 +332,7 @@ function Studio({ repos, open, play, audio }: Omit<LabProps,'explore'|'offline'>
           }}>
           <Chest won={won}/><span>{won?'Reward':'Secrets'}</span><b>{collect.length}/5</b>
         </button>
-        {big && <a className="save-movie" href="./lab/TrixxLab-loop.mp4" download title="Download the animated lab (MP4)" aria-label="Download the animated lab (MP4)"><Download size={17}/></a>}
+        {big && <a className="save-movie" href="./lab/TrixxLab-loop.mp4?v=2" download="TrixxLab-loop.mp4" title="Download the animated lab (MP4)" aria-label="Download the animated lab (MP4)"><Download size={17}/></a>}
         {big && audio}
         {!reduced && <button title={pause ? 'Resume animations' : 'Pause animations'}
           aria-label={pause ? 'Resume animations' : 'Pause animations'} onClick={() => {

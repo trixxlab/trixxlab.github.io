@@ -65,10 +65,12 @@ dialog.studio-expanded[open] { display: flex; animation: none }
 .developer, .hologram, .developer i, .wolf-frame, .projector-ray, .duck-parade {
   position: absolute; pointer-events: none; inset: 0;
 }
-.developer i { background: url('/lab/developer.webp') no-repeat 0 0 / 400% 200% }
-.chair { clip-path: polygon(0 52%,34% 52%,34% 40%,100% 40%,100% 100%,0 100%) }
+.developer i { background: url('/lab/developer.webp?v=2') no-repeat 0 0 / 400% 200% }
+/* Hold the back, badge and sleeves still as the head turns. The seam
+   follows the folds of the hood, above the embroidered wolf. */
+.chair { clip-path: polygon(0 52%,34% 52%,34% 30%,48% 27%,63% 29%,75% 27%,100% 30%,100% 100%,0 100%) }
 .hood {
-  clip-path: polygon(0 0,100% 0,100% 40.2%,34% 40.2%,34% 33%,0 33%);
+  clip-path: polygon(0 0,100% 0,100% 30.5%,75% 27.5%,63% 29.5%,48% 27.5%,34% 30.5%,34% 33%,0 33%);
   animation: dev-looks 16s step-end infinite;
 }
 .hand { clip-path: inset(32.8% 65.8% 47.8% 0); animation: typing 2.4s step-end infinite }
