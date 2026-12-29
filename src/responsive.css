@@ -1,0 +1,146 @@
+@media (min-width: 761px) and (max-width: 1279px) {
+  .hero-copy p { max-width: 23em }
+  .header-tools { gap: 12px }
+  .wrap { width: 89% }
+  .cards { gap: 18px }
+}
+@media (max-width: 1160px) {
+  .hero { height: 422px }
+  .hero-copy p { max-width: 22em; font-size: 17px }
+  h1 img { width: 393px }
+  .brand { font-size: 19px; gap: 7px }
+  .brand img { width: 38px }
+  nav { gap: 22px }
+  .header-tools { gap: 7px }
+  .gh { padding-inline: 12px; gap: 8px }
+  .ticker .wrap { gap: 18px }
+  .ticker-name { padding-right: 18px }
+}
+@media (max-width: 990px) {
+  :root { --nav: 67px }
+  .hero { height: 403px }
+  .gh span, .gh svg:last-child { display: none }
+  .gh { padding-inline: 8px; height: 36px }
+  nav a { font-size: 13px }
+  nav { gap: 18px }
+  .hero-copy p { max-width: 20em }
+  h1 img { width: 351px }
+  .hero-copy .btn { font-size: 14px; min-height: 44px; padding-inline: 15px; gap: 8px }
+  .shelves article { padding: 14px }
+  .shelves h3 { font-size: 18px }
+  .shelves p { font-size: 13px }
+}
+@media (min-width:761px) and (max-width:875px) {
+  .hero { height: 375px }
+  h1 img { width: 313px }
+  .hero-copy p { font-size: 16px }
+  .hero-copy .actions { margin-top: 25px }
+  .hero-copy .btn { padding-inline: 12px }
+  .hero-copy .eyebrow { font-size: 11px }
+  .brand { font-size: 17px }
+  nav { gap: 13px }
+  .cards { gap: 12px }
+}
+@media (max-width:760px) {
+  :root { --nav: 62px }
+  .wrap { width: 89% }
+  .menu-btn { display: flex }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 10px 5.5% 22px; background: #080d1e; height: auto; box-shadow: 0 18px 28px #0005; border-bottom: 1px solid var(--edge) }
+  nav.open { display: block }
+  nav a { font-size: 15px; padding: 14px 0 }
+  nav a[aria-current]::after { display: none }
+  .brand { font-size: 18px }
+  .brand img { width: 34px }
+  .header-tools { gap: 6px; margin-right: -6px }
+  .gh { border: none; background: transparent }
+  .hero { display: flex; flex-direction: column-reverse; height: auto }
+  .hero-copy { padding-top: 34px; padding-bottom: 5px; z-index: 1; text-align: center }
+  .hero-copy>* { margin-inline: auto }
+  .hero-copy .eyebrow { font-size: 10px; letter-spacing: 1.5px; margin-inline: auto }
+  .light { height: 7px; width: 7px }
+  h1 { margin-block: 20px 16px }
+  h1 img { width: min(80vw, 390px) }
+  .hero-copy p { font-size: 16px; line-height: 1.52; max-width: 27em; text-wrap: balance }
+  .hero-copy .actions { gap: 12px; margin-top: 21px }
+  .hero-copy .btn { font-size: 14px; min-height: 43px; padding: 0 15px }
+  .ticker .wrap { gap: 12px; min-height: 69px }
+  .ticker-name { font-size: 0; gap: 0; border: 0; padding: 0 }
+  .ticker-event { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 6px; font-size: 13px }
+  .ticker-event b { max-width: none; font-size: 12px }
+  .ticker-event svg { width: 16px; height: 16px }
+  .ticker-event time { grid-column: 3; grid-row: 1; font-size: 10px }
+  .tick-message { grid-column: 1/-1; margin-left: 0; font-size: 12px }
+  .tick-message::before { display: none }
+  .block, #projects { padding-top: 34px }
+  .section-title { margin-bottom: 18px; gap: 8px }
+  h2 { font-size: 23px; gap: 9px; letter-spacing: -.7px }
+  h2>svg { width: 23px; height: 23px }
+  .flat { font-size: 13px; gap: 6px }
+  .cards { grid-template-columns: 1fr; gap: 20px }
+  .shelves article { padding: 19px }
+  .shelves h3 { font-size: 21px }
+  .shelves p { font-size: 14px }
+  .catalog-tools { gap: 8px }
+  .search, select { font-size: 13px; padding-left: 10px }
+  select { padding-right: 30px }
+  .select-wrap svg { right: 8px }
+  .search { gap: 6px; padding-right: 6px }
+  .activity-box { padding: 14px 16px 2px }
+  .activity-toolbar { gap: 10px }
+  .totals { gap: 10px; font-size: 12px }
+  .totals span { gap: 4px }
+  .totals svg { width: 14px }
+  .filters { gap: 0; justify-content: space-between }
+  .filters button { font-size: 12px }
+  .event { font-size: 13px; gap: 10px; align-items: flex-start; position: relative }
+  .event-meta { font-size: 11px; margin: 0 0 5px; gap: 3px 10px }
+  .event-meta b { width: 100%; padding-right: 80px }
+  .event>svg { display: none }
+  .event time { position: absolute; top: 20px; right: 0; font-size: 10px }
+  .event-icon { width: 29px; height: 29px; border-radius: 7px }
+  .event-icon svg { width: 17px }
+  .sync-status { font-size: 11px; text-align: right; gap: 1px }
+  .sync-status time { font-size: 10px }
+  .shelves article>svg { margin-bottom: 15px }
+  footer { margin-top: 45px }
+  footer .wrap { min-height: 80px; gap: 14px }
+  footer a { font-size: 13px }
+  footer .brand>span { display: none }
+  .dialog-content { padding: 0 16px 18px }
+  .dialog-top { padding-block: 10px }
+  .dialog-top h2 { font-size: 21px }
+  .dialog-content .actions { gap: 12px }
+  .dialog-content .btn { flex: auto; font-size: 13px; padding-inline: 10px; gap: 7px }
+  .dialog-content p { font-size: 14px }
+  .detail-links { gap: 12px }
+}
+@media (max-width: 490px) {
+  .filters button span { display: none }
+  .hero-copy p { font-size: 15px; max-width: 350px }
+  .hero-copy .btn { padding-inline: 13px }
+  h2 { font-size: 21px }
+  .all-link { font-size: 12px }
+  .all-link svg { width: 15px }
+  .ticker-name { display: none }
+  .tick-controls { gap: 4px }
+  #activity .section-title { align-items: flex-start; flex-direction: column; position: relative; gap: 5px }
+  .sync-status .icon-btn { position: absolute; right: 0; top: 0 }
+  .sync-status { max-width: calc(100% - 35px); text-align: left }
+}
+@media (max-width: 389px) {
+  .wrap { width: 91% }
+  .hero-copy .btn { font-size: 13px; padding-inline: 10px; gap: 6px }
+  .hero-copy .actions { gap: 9px }
+  .hero-copy .primary svg { width: 16px }
+  .brand { font-size: 16px }
+  .header-tools { gap: 0 }
+  h2 { font-size: 19px; gap: 7px }
+  h2>svg { width: 19px; height: 19px }
+  .all-link { gap: 3px; font-size: 11px }
+  .activity-box { padding-inline: 10px }
+  .filters button { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}

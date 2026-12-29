@@ -1,0 +1,526 @@
+{
+  "repos": [
+    {
+      "name": "Larsen",
+      "description": "Free, open-source metal rhythm game. Twelve original songs, battle mode, chart editor, and import your own MP3s.",
+      "url": "https://github.com/trixxlab/Larsen",
+      "homepage": "https://trixxlab.github.io/Larsen",
+      "language": "JavaScript",
+      "topics": [
+        "guitar",
+        "metal",
+        "music-game",
+        "open-source-game",
+        "rhythm-game",
+        "threejs",
+        "webgl"
+      ],
+      "stars": 0,
+      "forks": 1,
+      "updatedAt": "2026-12-28T08:54:51Z",
+      "pushedAt": "2026-12-28T11:34:38Z",
+      "archived": false,
+      "fork": false,
+      "defaultBranch": "main"
+    },
+    {
+      "name": "cad2glb",
+      "description": "Convert CAD & 3D-printing .stl / .3mf meshes into engine-ready .glb (Y-up, meters, welded normals, auto-UVs, strict checks) for Godot, Three.js, and WebGPU — no Blender required.",
+      "url": "https://github.com/trixxlab/cad2glb",
+      "homepage": "",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-27T16:34:24Z",
+      "pushedAt": "2026-12-27T16:35:39Z",
+      "archived": false,
+      "fork": false,
+      "defaultBranch": "main"
+    },
+    {
+      "name": "sovereign-caldera-grove",
+      "description": "Sovereign Caldera Island — a 400x400m procedural island demo built on Fieldwork / Grove",
+      "url": "https://github.com/trixxlab/sovereign-caldera-grove",
+      "homepage": "",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-27T09:32:38Z",
+      "pushedAt": "2026-12-27T09:33:28Z",
+      "archived": false,
+      "fork": false,
+      "defaultBranch": "main"
+    },
+    {
+      "name": "superaligned",
+      "description": "One memory for all your AI tools. Tell Claude Code something once, and Codex and Cursor know it too. Open source, runs on your own machine.",
+      "url": "https://github.com/trixxlab/superaligned",
+      "homepage": "https://superaligned.to",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-26T14:43:52Z",
+      "pushedAt": "2026-12-26T22:24:33Z",
+      "archived": false,
+      "fork": true,
+      "defaultBranch": "main"
+    },
+    {
+      "name": "last-light-engine",
+      "description": "The Last Light",
+      "url": "https://github.com/trixxlab/last-light-engine",
+      "homepage": "",
+      "language": "C++",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-26T16:35:20Z",
+      "pushedAt": "2026-12-26T17:02:15Z",
+      "archived": false,
+      "fork": false,
+      "defaultBranch": "main"
+    },
+    {
+      "name": "quackstage",
+      "description": "Build your Godot game with an AI assistant, and check its work: approvals, checkpoints, automatic tests, music and game feel. MCP server and editor plugin for Godot 4.",
+      "url": "https://github.com/trixxlab/quackstage",
+      "homepage": "https://trixxlab.github.io/quackstage/",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "claude-code",
+        "game-development",
+        "game-testing",
+        "gamedev",
+        "godot",
+        "godot-plugin",
+        "godot4",
+        "mcp",
+        "mcp-server"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-25T10:18:27Z",
+      "pushedAt": "2026-12-26T07:55:57Z",
+      "archived": false,
+      "fork": true,
+      "defaultBranch": "main"
+    }
+  ],
+  "activity": [
+    {
+      "type": "commit",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/commit/c587b032f28eca07f67a70b43c4da5d778b4bf63",
+      "date": "2026-12-28T11:34:20Z",
+      "title": "Allow the Windows menu and changelog link to refresh when switching languages",
+      "ref": "c587b03",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/commit/c73530ba58bc6e185ddaa9afe9a85d24295b05cb",
+      "date": "2026-12-28T11:30:03Z",
+      "title": "Link the main menu to the changelog in the player's language",
+      "ref": "c73530b",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/commit/7b4beda219cefee9576237cf91a50fe266eecc85",
+      "date": "2026-12-28T11:18:55Z",
+      "title": "Link the English and French online changelogs from CHANGELOG.md",
+      "ref": "7b4beda",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/commit/a63cd7a73beac657ecdfee1ba032da608989ac86",
+      "date": "2026-12-28T10:41:38Z",
+      "title": "Link both READMEs to the English and French Larsen 3.1.1 changelog",
+      "ref": "a63cd7a",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/commit/ded8f291bdeaa8eb610397b650d4134cca3eb746",
+      "date": "2026-12-28T10:24:19Z",
+      "title": "Publish the searchable English and French changelog for Larsen 3.1.1",
+      "ref": "ded8f29",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/commit/3739f4c67340692b5af6548d9cc3f39ddf5fc530",
+      "date": "2026-12-28T10:09:19Z",
+      "title": "Document all 300 Larsen 3.1.1 changes in English and French",
+      "ref": "3739f4c",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "release",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/releases/tag/v3.1.1",
+      "date": "2026-12-28T09:14:20Z",
+      "title": "Larsen 3.1.1 — Precision / Précision",
+      "ref": "v3.1.1",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "cad2glb",
+      "url": "https://github.com/trixxlab/cad2glb/commit/6942e3b26048a85306adb859d5566a4e48f0ae64",
+      "date": "2026-12-27T16:35:38Z",
+      "title": "Add cad2glb package files",
+      "ref": "6942e3b",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "cad2glb",
+      "url": "https://github.com/trixxlab/cad2glb/commit/f24425a72cd2621bb80d83cf1f60fefbfaedba31",
+      "date": "2026-12-27T16:35:16Z",
+      "title": "Add cad2glb package files",
+      "ref": "f24425a",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "cad2glb",
+      "url": "https://github.com/trixxlab/cad2glb/commit/c154cc1f1ae8943b56c7cfc8c917b248d4da15ab",
+      "date": "2026-12-27T16:34:54Z",
+      "title": "Add cad2glb package files",
+      "ref": "c154cc1",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "cad2glb",
+      "url": "https://github.com/trixxlab/cad2glb/commit/fb728f0f3708d1e7839106e5caeb17b87f481825",
+      "date": "2026-12-27T16:34:45Z",
+      "title": "Add cad2glb package files",
+      "ref": "fb728f0",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "cad2glb",
+      "url": "https://github.com/trixxlab/cad2glb/commit/2ea27782f4a870a2cc0e3dccb5d741e06b0c08c1",
+      "date": "2026-12-27T16:34:36Z",
+      "title": "Add cad2glb package files",
+      "ref": "2ea2778",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "cad2glb",
+      "url": "https://github.com/trixxlab/cad2glb/commit/e2e6bd7595473a2d99c69d5d8f09f87f16193003",
+      "date": "2026-12-27T16:34:17Z",
+      "title": "Add cad2glb package files",
+      "ref": "e2e6bd7",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "sovereign-caldera-grove",
+      "url": "https://github.com/trixxlab/sovereign-caldera-grove/commit/54553fce1532fcf1fb268b3aee6c1cb1219753e1",
+      "date": "2026-12-27T09:33:27Z",
+      "title": "Add Fieldwork runtime files and preview image",
+      "ref": "54553fc",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "sovereign-caldera-grove",
+      "url": "https://github.com/trixxlab/sovereign-caldera-grove/commit/1d1e8e36c2dcc6505b3a35d1fca71403d3f4967d",
+      "date": "2026-12-27T09:33:17Z",
+      "title": "Add Fieldwork runtime files and preview image",
+      "ref": "1d1e8e3",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "sovereign-caldera-grove",
+      "url": "https://github.com/trixxlab/sovereign-caldera-grove/commit/b4c19c7534ac8643938a7a55a8b773c8b29c7072",
+      "date": "2026-12-27T09:33:00Z",
+      "title": "Add Fieldwork runtime files and preview image",
+      "ref": "b4c19c7",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "sovereign-caldera-grove",
+      "url": "https://github.com/trixxlab/sovereign-caldera-grove/commit/bfa2a00d5cec8ba9f346facb6a8dba0c9d9e68fa",
+      "date": "2026-12-27T09:32:49Z",
+      "title": "Add Fieldwork runtime files and preview image",
+      "ref": "bfa2a00",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "sovereign-caldera-grove",
+      "url": "https://github.com/trixxlab/sovereign-caldera-grove/commit/79c5c4e62976158e31a5df612d773c3a2e03cb8b",
+      "date": "2026-12-27T09:32:30Z",
+      "title": "Add Sovereign Caldera Island demo",
+      "ref": "79c5c4e",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "last-light-engine",
+      "url": "https://github.com/trixxlab/last-light-engine/commit/b89263cfb0fbaef7bcc7f704092d3fdb62916caa",
+      "date": "2026-12-26T17:02:13Z",
+      "title": "Document the four cuts of The Last Light with concept boards, contact studies and a reproducible lighting example",
+      "ref": "b89263c",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "last-light-engine",
+      "url": "https://github.com/trixxlab/last-light-engine/commit/49d5f9d5af2c1ff6e94f44cc0f71df8023037bca",
+      "date": "2026-12-26T16:40:03Z",
+      "title": "Link the public screening, 1080p release and separate film rights",
+      "ref": "49d5f9d",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "release",
+      "repo": "last-light-engine",
+      "url": "https://github.com/trixxlab/last-light-engine/releases/tag/film-v4",
+      "date": "2026-12-26T16:39:09Z",
+      "title": "The Last Light — V4 · 1080p · 3 minutes",
+      "ref": "film-v4",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "last-light-engine",
+      "url": "https://github.com/trixxlab/last-light-engine/commit/c74efcd9a448b6ef4cbcbb48c4fb69e73ff1ab00",
+      "date": "2026-12-26T16:29:56Z",
+      "title": "Release the C++17 renderer from The Last Light with a standalone orrery, docs and tests",
+      "ref": "c74efcd",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "pr",
+      "repo": "superaligned",
+      "title": "fix(worker): reshown a memory when a later prompt scores clearly higher",
+      "url": "https://github.com/trixxlab/superaligned/pull/1",
+      "date": "2026-12-26T15:27:15Z",
+      "ref": "#1",
+      "author": "trixxlab",
+      "state": "closed"
+    },
+    {
+      "type": "commit",
+      "repo": "superaligned",
+      "url": "https://github.com/trixxlab/superaligned/commit/d34b6410aaab4c5b88066530b48d453dd0550fb7",
+      "date": "2026-12-26T13:07:30Z",
+      "title": "chore(release): prepare 0.6.32",
+      "ref": "d34b641",
+      "author": "rhighs",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "superaligned",
+      "url": "https://github.com/trixxlab/superaligned/commit/abf443da1ac2da931f47fd5742ba91686ec5f2b7",
+      "date": "2026-12-26T13:07:03Z",
+      "title": "fix(cli): never suggest the local service to start the worker in cloud mode",
+      "ref": "abf443d",
+      "author": "rhighs",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "superaligned",
+      "url": "https://github.com/trixxlab/superaligned/commit/42d9fa82434df6a004a8321315f48068001cb415",
+      "date": "2026-12-26T13:06:23Z",
+      "title": "fix(cli): refuse an old worker for cloud learning and report only what is known",
+      "ref": "42d9fa8",
+      "author": "rhighs",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "superaligned",
+      "url": "https://github.com/trixxlab/superaligned/commit/7d4071028cbb5d3a3c41ba16967b8aee9221fba3",
+      "date": "2026-12-26T13:06:23Z",
+      "title": "fix(worker): send a session again in the same parts and store no agent output",
+      "ref": "7d40710",
+      "author": "rhighs",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "superaligned",
+      "url": "https://github.com/trixxlab/superaligned/commit/ce0634578e9864a6e5a32b6288c39f28d79d7074",
+      "date": "2026-12-26T13:06:23Z",
+      "title": "fix(worker): send only text that was collected for superaligned cloud",
+      "ref": "ce06345",
+      "author": "rhighs",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "superaligned",
+      "url": "https://github.com/trixxlab/superaligned/commit/2264ca3c47ae6e94cd9c79929db66b9d7615d3f8",
+      "date": "2026-12-26T13:06:23Z",
+      "title": "fix(worker): keep local text and the cloud choice safe when the target is local memory",
+      "ref": "2264ca3",
+      "author": "rhighs",
+      "state": ""
+    },
+    {
+      "type": "pr",
+      "repo": "Larsen",
+      "title": "fix: respect the default tempo before the first MIDI tempo event",
+      "url": "https://github.com/trixxlab/Larsen/pull/1",
+      "date": "2026-12-26T11:21:40Z",
+      "ref": "#1",
+      "author": "OpenDeernet",
+      "state": "open"
+    },
+    {
+      "type": "release",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/releases/tag/v1.1.0",
+      "date": "2026-12-25T18:28:26Z",
+      "title": "Quackstage 1.1.0",
+      "ref": "v1.1.0",
+      "author": "github-actions[bot]",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/commit/ab80280d958077095618f97714f44864810c7d06",
+      "date": "2026-12-25T18:22:38Z",
+      "title": "chore: prepare version 1.1.0",
+      "ref": "ab80280",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/commit/00ac7e3b6a280959518f96c34430f93eda8ddfec",
+      "date": "2026-12-25T18:03:08Z",
+      "title": "feat: give the AI a receipt of what was really played and looked at",
+      "ref": "00ac7e3",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "release",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/releases/tag/v1.0.1",
+      "date": "2026-12-25T14:02:53Z",
+      "title": "Quackstage 1.0.1",
+      "ref": "v1.0.1",
+      "author": "github-actions[bot]",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/commit/425224e51ca8d4c049c0f65654a6692aa62657cd",
+      "date": "2026-12-25T13:57:29Z",
+      "title": "chore: prepare version 1.0.1",
+      "ref": "425224e",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/commit/8834880c1398c3527e9d21358d1ade8a7a4713a7",
+      "date": "2026-12-25T13:54:14Z",
+      "title": "feat: tell the AI to look at the running game before it calls a change done",
+      "ref": "8834880",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/commit/6388d14d0e4d21847737d0af8a6fed9bdae70bfb",
+      "date": "2026-12-25T13:54:13Z",
+      "title": "fix: answer at once when a game that starts again is not ready",
+      "ref": "6388d14",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/commit/1e34d3fb09e1603596dd27891da6c20d4342ab1f",
+      "date": "2026-12-25T10:51:59Z",
+      "title": "ci: run the macOS tests apart from the others",
+      "ref": "1e34d3f",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "release",
+      "repo": "quackstage",
+      "url": "https://github.com/trixxlab/quackstage/releases/tag/v1.0.0",
+      "date": "2026-12-25T09:36:37Z",
+      "title": "Quackstage 1.0.0",
+      "ref": "v1.0.0",
+      "author": "github-actions[bot]",
+      "state": ""
+    },
+    {
+      "type": "release",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/releases/tag/v3.1.0",
+      "date": "2026-12-23T17:44:50Z",
+      "title": "Larsen 3.1.0",
+      "ref": "v3.1.0",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "release",
+      "repo": "Larsen",
+      "url": "https://github.com/trixxlab/Larsen/releases/tag/v3.0.0",
+      "date": "2026-12-23T12:54:12Z",
+      "title": "Larsen 3.0.0",
+      "ref": "v3.0.0",
+      "author": "trixxlab",
+      "state": ""
+    }
+  ],
+  "syncedAt": "2026-12-29T09:25:10.341Z"
+}

@@ -1,0 +1,71 @@
+.city {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  --sky-light: .68;
+}
+.city-night { --sky-light: 1 }
+.city-halo { opacity: .25; animation: city-moon 7s ease-in-out infinite }
+.city-stars { opacity: var(--sky-light); transition: opacity .65s }
+.city-stars path { opacity: .45; animation: city-twinkle 4.7s ease-in-out infinite }
+.city-lights { opacity: .45; animation: city-windows 11s steps(3) infinite }
+.city-cloud { opacity: .26; transform: translate(1350px, 42px); animation: city-cloud 67s linear infinite }
+.city-aurora { opacity: .85; animation: city-reveal 1.2s ease-out }
+.city-aurora path { opacity: .78; animation: city-curtain 12s ease-in-out infinite alternate }
+.city-aurora path + path { opacity: .45; animation-duration: 19s; animation-direction: alternate-reverse }
+.city-meteor { opacity: 0; animation: city-rain .86s linear both }
+.city-wish { opacity: 0; animation: city-wish 16s linear infinite }
+@keyframes city-wish {
+  0%, 70% { opacity: 0; transform: translate(1557px, 8px) }
+  71%, 74% { opacity: 1 }
+  76%, 100% { opacity: 0; transform: translate(1304px, 110px) }
+}
+.city-taxi, .city-shuttle { opacity: 0 }
+.city-taxi { animation: city-taxi 27s linear -1.6s infinite }
+.city-shuttle { animation: city-shuttle 27s linear -15s infinite }
+
+@keyframes city-moon {
+  0%, 100% { opacity: .17 }
+  50% { opacity: calc(.58 * var(--sky-light)) }
+}
+@keyframes city-twinkle {
+  0%, 100% { opacity: .25 }
+  18%, 45% { opacity: .55 }
+  30% { opacity: 1 }
+  73% { opacity: .12 }
+}
+@keyframes city-windows {
+  0%, 25%, 75%, 100% { opacity: .06 }
+  29%, 60%, 70% { opacity: .84 }
+  64% { opacity: .5 }
+}
+@keyframes city-cloud {
+  from { transform: translate(1700px, 45px) }
+  to { transform: translate(970px, 36px) }
+}
+@keyframes city-reveal { from { opacity: 0 } }
+@keyframes city-curtain {
+  from { transform: translate(-65px, 8px) }
+  to { transform: translate(63px, 53px) }
+}
+@keyframes city-rain {
+  0% { opacity: 0; transform: translate(76px, -38px) }
+  30%, 59% { opacity: 1 }
+  100% { opacity: 0; transform: translate(-136px, 68px) }
+}
+@keyframes city-taxi {
+  0% { transform: translate(884px, 148px); opacity: .95 }
+  34% { transform: translate(1940px, 116px); opacity: .95 }
+  35%, 100% { transform: translate(1940px, 116px); opacity: 0 }
+}
+@keyframes city-shuttle {
+  0% { transform: translate(1926px, 103px); opacity: .78 }
+  37% { transform: translate(894px, 85px); opacity: .78 }
+  38%, 100% { transform: translate(894px, 85px); opacity: 0 }
+}
+.lab-still .city * { animation: none !important; transition: none !important }
+@media (prefers-reduced-motion: reduce) {
+  .city * { animation: none !important; transition: none !important }
+}

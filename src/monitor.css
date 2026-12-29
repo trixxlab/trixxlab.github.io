@@ -1,0 +1,65 @@
+.monitor-art {
+  --ma-t: 1s;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 42% 60%, #092259, #021035 64%, #020822);
+}
+.monitor-art.ma-boost { --ma-t: .42s; }
+.ma-code { animation: ma-type calc(var(--ma-t) * 11) steps(16) infinite; }
+.ma-caret { animation: ma-caret var(--ma-t) steps(2) infinite; }
+.ma-icon { filter: drop-shadow(0 0 3px #ab3fff); }
+.ma-bob { animation: ma-bob calc(var(--ma-t) * 2.8) steps(4) infinite alternate; }
+.ma-wave {
+  animation: ma-wave calc(var(--ma-t) * 1.6) steps(30) infinite;
+  filter: drop-shadow(0 0 2px #00d9ff);
+}
+.ma-cube {
+  animation: ma-rotate calc(var(--ma-t) * 3.8) linear infinite;
+  filter: drop-shadow(0 0 3px #009aff);
+}
+.ma-terrain { animation: ma-pan calc(var(--ma-t) * 16) linear infinite; }
+.ma-ridge { animation: ma-pan calc(var(--ma-t) * 8) linear infinite; }
+.ma-orbit { transform-origin: 81px 63px; animation: ma-orbit calc(var(--ma-t) * 26) linear infinite; }
+.ma-stream { animation: ma-stream calc(var(--ma-t) * .7) linear infinite; }
+.ma-ripples { animation: ma-ripples calc(var(--ma-t) * 1.8) linear infinite; }
+.ma-beam { transform-origin: 112px 26px; animation: ma-beam calc(var(--ma-t) * 5) ease-in-out infinite; }
+.ma-fire { filter: drop-shadow(0 0 6px #ff9a19); }
+.ma-smoke { animation: ma-smoke calc(var(--ma-t) * 1.2) steps(6) infinite; }
+.ma-snow { animation: ma-snow calc(var(--ma-t) * 3) steps(23) infinite; }
+
+@keyframes ma-type { to { transform: translateY(-112px); } }
+@keyframes ma-caret { 60%,100% { opacity: 0; } }
+@keyframes ma-bob { to { transform: translateY(4px); } }
+@keyframes ma-wave { to { transform: translateX(-60px); } }
+@keyframes ma-rotate {
+  0% { d: var(--ma-p0); }
+  12.5% { d: var(--ma-p1); }
+  25% { d: var(--ma-p2); }
+  37.5% { d: var(--ma-p3); }
+  50% { d: var(--ma-p4); }
+  62.5% { d: var(--ma-p5); }
+  75% { d: var(--ma-p6); }
+  87.5% { d: var(--ma-p7); }
+  100% { d: var(--ma-p8); }
+}
+@keyframes ma-pan { to { transform: translateX(-200px); } }
+@keyframes ma-orbit { to { transform: rotate(360deg); } }
+@keyframes ma-stream { to { stroke-dashoffset: -8; } }
+@keyframes ma-ripples { to { stroke-dashoffset: -17; } }
+@keyframes ma-beam { 50% { transform: scaleX(-1); } }
+@keyframes ma-smoke { to { transform: translate(7px,-15px); opacity: 0; } }
+@keyframes ma-snow {
+  from { transform: translate(0,-20px); opacity: 0; }
+  30%,70% { opacity: 1; }
+  to { transform: translate(-15px,12px); opacity: 0; }
+}
+
+.lab-still .monitor-art * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .monitor-art * { animation: none; }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 11" fill-rule="evenodd">
+  <defs>
+    <linearGradient id="ice" x1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#f6f7ff"/><stop offset="1" stop-color="#d1dcfa"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" x2="0" y2="1">
+      <stop stop-color="#60f9ff"/><stop offset=".55" stop-color="#12d7ff"/><stop offset="1" stop-color="#009aff"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" x2="0" y2="1">
+      <stop stop-color="#e0a1ff"/><stop offset=".55" stop-color="#ae65ff"/><stop offset="1" stop-color="#8742ff"/>
+    </linearGradient>
+    <path id="tri" d="M0 0h9v2H6v8H3V2H0zM10 0h8v1h1v5h-2v1h1v1h1v2h-3V8h-1V7h-2v3h-3zM13 2v3h3V2zM20.5 0h3v10h-3z"/>
+    <path id="x" d="M25 0h3v2h1v1h1V2h1V0h3v3h-1v1h-1v2h1v1h1v3h-3V8h-1V7h-1v1h-1v2h-3V7h1V6h1V4h-1V3h-1z"/>
+    <path id="lab" d="M46 0h3v8h5v2h-8zM55 10V2h1V1h1V0h6v1h1v1h1v8h-3V7h-4v3zM58 2v3h4V2zM66.5 0H75v1h1v3h-1v2h1v3h-1v1h-8.5zM69.5 2v2H73V2zM69.5 6v2H73V6z"/>
+  </defs>
+  <g transform="translate(0 1)">
+    <use href="#tri" fill="#637298"/><use href="#x" fill="#005eac"/><use href="#x" x="10.5" fill="#4d258f"/><use href="#lab" fill="#637298"/>
+  </g>
+  <use href="#tri" fill="url(#ice)"/><use href="#x" fill="url(#cyan)"/><use href="#x" x="10.5" fill="url(#purple)"/><use href="#lab" fill="url(#ice)"/>
+</svg>

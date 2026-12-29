@@ -1,0 +1,88 @@
+/* Activity */
+.activity-box { border: 1px solid var(--edge); background: #0c1121; border-radius: 14px; padding: 22px 26px 4px }
+.sync-status { gap: 8px; font-size: 13px; color: var(--muted) }
+.sync-status button:disabled svg { animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(1turn) } }
+.totals { gap: 22px; font-size: 14px; color: var(--text); white-space: nowrap }
+.totals span { gap: 8px }
+.totals svg { color: var(--violet) }
+.totals span:first-child svg { color: #ffcd55 }
+.filters { margin-top: 12px; gap: 25px; border-bottom: 1px solid var(--edge) }
+.filters button { color: var(--muted); font-size: 14px; padding: 14px 0; border-bottom: 2px solid transparent; font-weight: 550; margin-bottom: -1px }
+.filters button[aria-pressed=true] { border-color: var(--cyan); color: var(--cyan) }
+.filters button:hover { color: var(--white) }
+.filters button span { color: #b6c3e3; background: #192136; padding: 2px 6px; border-radius: 6px; margin-left: 7px; font: 500 11px/1 var(--mono) }
+.events { list-style: none; padding: 0 }
+.events li+li { border-top: 1px solid #1d253b }
+.event { gap: 18px; font-size: 14px; line-height: 1.5; padding: 18px 0; color: #d3ddf2; overflow-wrap: anywhere }
+.event>svg { color: #7686a6 }
+.event:hover, .event:hover>svg { color: var(--cyan) }
+.event-icon { height: 36px; width: 36px; flex: none; border-radius: 10px; justify-content: center; color: var(--violet); background: #231d42 }
+.release .event-icon { background: #0d302f; color: var(--mint) }
+.pr .event-icon { color: var(--cyan); background: #0a2941 }
+.event-body { flex: 1; min-width: 0 }
+.event-meta { gap: 4px 12px; margin-bottom: 4px; color: var(--muted); font: 500 12px/1.5 var(--mono); flex-wrap: wrap }
+.event-meta b { color: #e5e9f9; font: 650 14px/1.4 var(--title) }
+.event-meta>span { color: #93a2c2 }
+.more.flat { margin: 0 auto; display: flex; padding: 16px; width: 100%; justify-content: center; border-top: 1px solid var(--edge) }
+
+/* Resources */
+.shelves article { padding: 24px; align-items: flex-start }
+.shelves article>svg { color: var(--cyan); margin-bottom: 23px }
+.shelves article:nth-child(2)>svg { color: var(--violet) }
+.shelves article:nth-child(3)>svg { color: #ff88b4 }
+.shelves .flat { margin-top: auto }
+.shelves p { margin-bottom: 14px }
+footer { margin-top: 74px; border-top: 1px solid var(--edge); color: var(--muted) }
+footer .wrap { min-height: 100px; gap: 28px }
+footer .brand { margin-right: auto; font-size: 17px; color: var(--text) }
+footer .brand img { width: 32px }
+footer a { font-size: 14px; font-weight: 550; gap: 9px }
+footer a:hover { color: var(--white) }
+
+/* Native modal focus trap and Escape handling. */
+dialog {
+  width: min(590px, 94vw);
+  max-width: none;
+  padding: 0;
+  background: #0d1325;
+  color: var(--white);
+  border: 1px solid #354264;
+  border-radius: 16px;
+  max-height: 91dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 15px 70px #000b;
+  scrollbar-color: #44557a var(--panel);
+  scrollbar-width: thin;
+}
+dialog[open] { animation: appear .2s ease-out }
+dialog::backdrop { background: #020512c7; backdrop-filter: blur(7px) }
+@keyframes appear { from { transform: translateY(6px) } }
+.dialog-content { padding: 0 26px 26px }
+.dialog-top { background: #0d1325f7; position: sticky; top: 0; padding: 18px 0; gap: 4px; z-index: 4; margin-right: -6px }
+.dialog-top h2 { font-size: 24px; margin-right: auto; min-width: 0; overflow-wrap: anywhere }
+.dialog-top button { flex-shrink: 0 }
+dialog p { font-size: 15px; margin: 16px 0 21px; overflow-wrap: anywhere }
+dialog .btn { font-size: 14px; padding-inline: 16px; min-height: 43px }
+dialog h3 { font-size: 18px }
+dialog .event { font-size: 13px; gap: 10px }
+dialog .event-meta>span, dialog .event>svg { display: none }
+dialog .events { margin-top: 4px }
+dialog .events li:last-child .event { padding-bottom: 0 }
+.project-art { border-radius: 9px; width: 100% }
+.tags { gap: 8px; flex-wrap: wrap; margin-top: 18px }
+.tags span { background: #1b2544; color: #c9d6f5; font: 500 12px/1.3 var(--mono); padding: 5px 9px; border-radius: 4px }
+.detail-links { padding: 20px 0 16px; gap: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--edge); font-size: 13px; color: var(--text); flex-wrap: wrap }
+.detail-links a { gap: 6px; overflow-wrap: anywhere }
+.detail-links a:hover { color: var(--cyan) }
+.detail-links .flat { margin-left: auto; font-size: 13px }
+.manual-copy { width: 100%; font-size: 13px; color: var(--muted) }
+.manual-copy textarea { display: block; width: 100%; margin-top: 6px; padding: 8px; border-radius: 4px; background: var(--bg) }
+.pack img { margin-bottom: 18px; background: var(--bg); width: 100%; padding: 12px; border-radius: 8px; image-rendering: pixelated }
+.prompt+.prompt { padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--edge) }
+.prompt p { margin: 8px 0 6px }
+.tours { padding: 0; list-style: none; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(204px,100%),1fr)); gap: 20px }
+.tours li { font-size: 14px; border-top: 1px solid var(--edge); padding-top: 14px; line-height: 1.8; color: var(--text) }
+.tours span { color: var(--violet); font: 500 13px/1.5 var(--mono); margin-right: 10px }
+.tours h3 { margin-bottom: 8px; color: var(--white); font-size: 17px }
+.tours audio { width: 100%; display: block }

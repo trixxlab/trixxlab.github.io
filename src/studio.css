@@ -1,0 +1,111 @@
+@import './props.css';
+/* One coordinate system for the illustration, sprites and hit regions. */
+.hero-copy { z-index: 1 }
+.lab-stage, .lab-world, .lab-ui, .lab-plate, .studio-fx, .studio-shade { position: absolute; inset: 0 }
+.lab-playfield { position: relative; width: 100%; height: 100%; overflow: clip; isolation: isolate }
+.lab-viewport { position:absolute; inset:0 }
+.lab-world { inset: 50% auto auto 50%; width: min(100%, 1660px); aspect-ratio: 2100/749; transform: translate(-44%,-50%) }
+.lab-plate, .studio-fx { width: 100%; height: 100%; pointer-events: none; user-select: none }
+.lab-plate { transition: filter .65s }
+.midnight .lab-plate { filter: brightness(.67) saturate(.94) hue-rotate(-6deg) }
+.studio-shade {
+  pointer-events: none;
+  background: linear-gradient(90deg, #050819 1%, #050819fa 16%, #050819de 24%, #050819ad 30%, #05081918 37%, transparent 42%),
+    linear-gradient(0deg,#07091b7a,transparent 11%);
+}
+@media (min-width: 1850px) {
+  .lab-stage>.lab-playfield .lab-world { mask-image: linear-gradient(90deg,#000 94%,transparent) }
+}
+@media (min-width: 761px) {
+  .hero { height: clamp(377px, 35.6vw, 588px) }
+  .hero h1 img { width: min(32.4vw, 466px) }
+  .hero-copy p { max-width: min(22em,34vw) }
+}
+@media (min-width:761px) and (max-width:1060px) {
+  .lab-stage>.lab-playfield .lab-world { mask-image: linear-gradient(transparent, #000 7%, #000 91%,transparent) }
+  .hero-copy .btn { padding-inline: 12px; font-size: 13px; gap: 7px }
+  .hero-copy .actions { gap: 9px }
+  .hero-copy p { max-width: 34vw; font-size: 16px }
+  .lab-stage>.lab-playfield .studio-shade { background: linear-gradient(90deg,#050819 22%,#050819d9 32%,transparent 38%) }
+}
+@media (max-width:760px) {
+  .hero { flex-direction: column }
+  .lab-stage { position: relative; width: 100% }
+  .lab-stage>.lab-playfield { height: calc(58.86vw + 60px) }
+  .lab-world { width: 165%; top: 0; transform: translateX(-63%) }
+  .studio-shade { background: linear-gradient(#050819 0%, transparent 13%,transparent 93%,#050819) }
+  .hero-copy { padding-bottom: 20px }
+}
+dialog.studio-expanded {
+  align-items: center; justify-content: center;
+  inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  border: none; border-radius: 0; padding: 0; margin: 0; background: #020412; overflow: hidden;
+}
+dialog.studio-expanded[open] { display: flex; animation: none }
+.studio-expanded .lab-playfield { width: min(100vw,208.27dvh); height: auto; aspect-ratio: 1560/749; overflow: visible }
+.studio-expanded .lab-world { width: 134.61538%; inset: 0 0 auto auto; transform: none; clip-path: inset(0 0 0 25.714285%) }
+.studio-expanded .studio-shade { display: none }
+.studio-expanded::backdrop { backdrop-filter:none; background:#020412 }
+@media (max-aspect-ratio:1) and (max-width:860px) {
+  dialog.studio-expanded { background: radial-gradient(ellipse at center,#101d55,#040619 67%,#020412) }
+  .studio-expanded .lab-playfield:not(.cinema) {
+    --pan-height: min(89vw,58dvh); height: var(--pan-height); width: 100%; aspect-ratio:auto;
+  }
+  .studio-expanded .lab-playfield:not(.cinema) .lab-viewport {
+    overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+    box-shadow: 0 0 42px #2030a533;
+  }
+  .studio-expanded .lab-playfield:not(.cinema) .lab-world {
+    position: relative; height:100%; inset:auto; margin-left: calc(var(--pan-height) * -540 / 749);
+    width: calc(var(--pan-height) * 2100 / 749);
+  }
+}
+
+/* Independent body, head and fingers. */
+.developer, .hologram, .developer i, .wolf-frame, .projector-ray, .duck-parade {
+  position: absolute; pointer-events: none; inset: 0;
+}
+.developer i { background: url('/lab/developer.webp') no-repeat 0 0 / 400% 200% }
+.chair { clip-path: polygon(0 52%,34% 52%,34% 40%,100% 40%,100% 100%,0 100%) }
+.hood {
+  clip-path: polygon(0 0,100% 0,100% 40.2%,34% 40.2%,34% 33%,0 33%);
+  animation: dev-looks 16s step-end infinite;
+}
+.hand { clip-path: inset(32.8% 65.8% 47.8% 0); animation: typing 2.4s step-end infinite }
+.developer.left .hood { background-position: 33.3333% 100% !important }
+.developer.right .hood { background-position: 100% 100% !important }
+.turbo .hand { animation-duration: .8s }
+@keyframes typing {
+  0%, 15%, 31%, 48%, 74%, 94% { background-position: 0 0 }
+  8%, 25%, 42%, 67%, 88% { background-position: 33.3333% 0 }
+  36%, 60%, 81% { background-position: 66.6667% 0 }
+}
+@keyframes dev-looks {
+  0%, 19%, 41%, 61%, 89%, 100% { background-position: 0 0 }
+  9%, 34%, 57%, 91% { background-position: 66.6667% 0 }
+  13%, 51%, 95% { background-position: 100% 0 }
+  25%, 33% { background-position: 0 100% }
+  27% { background-position: 33.3333% 100% }
+  68%, 86% { background-position: 66.6667% 100% }
+  70% { background-position: 100% 100% }
+}
+.hologram {
+  filter: hue-rotate(var(--tint)) drop-shadow(0 0 8px #00d9ff99) drop-shadow(0 0 22px #563dff80);
+  transition: filter .45s;
+}
+.wolf-frame { animation: hologram-glow 4s ease-in-out infinite }
+.wolf-frame:not(:has([data-ready])) { background:url('/lab/loup.webp') no-repeat 0 0 / 300% 200% }
+.wolf-rig { position: absolute; width:126%; height:112.08791%; left:-8.5%; top:-8.79121%; animation: wolf-idle 16s linear infinite }
+@keyframes wolf-idle { from { opacity:1 } to { opacity:.9999 } }
+.projector-ray {
+  inset: 41% 15% 0; opacity: .46; mix-blend-mode: screen;
+  background: linear-gradient(0deg,#1ddfff66,transparent),repeating-linear-gradient(90deg,transparent 0 7%,#42dfff35 8%,transparent 9%);
+  mask-image: linear-gradient(transparent,black);
+  animation: projection 3s ease-in-out infinite;
+}
+@keyframes hologram-glow { 0%,100% { opacity: .93 } 55% { opacity: 1; filter: brightness(1.13) } }
+@keyframes projection { 50% { opacity: .93 } }
+.projector-lights path { animation: power-cell 1.62s steps(3) infinite; opacity: .2 }
+.projector-lights ellipse { animation: base-ring 4s steps(31) infinite; opacity: .6 }
+@keyframes base-ring { to { stroke-dashoffset: -100 } }
+@keyframes power-cell { 10% { opacity: .9 } 50% { opacity: .14 } }

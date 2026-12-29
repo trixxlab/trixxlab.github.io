@@ -1,0 +1,89 @@
+.champion {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+.champion h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.champion-art {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #070d24;
+  border-radius: 6px;
+  box-shadow: 0 0 28px #4348ff38, 0 8px 18px #0204157a;
+}
+.champion-art canvas { display: block; width: 100%; height: auto }
+.champion-art :is(span, button) {
+  position: absolute;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  font: 500 14px/1.4 var(--mono);
+}
+.champion-art button { color: var(--cyan); text-decoration: underline; padding: 10px }
+.champion-tools {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) 178px;
+  gap: 14px;
+}
+.champion-tools label { display: block; font-size: 14px; font-weight: 600 }
+.champion-tools label span { font-size: 13px; font-weight: 450; color: var(--text) }
+.champion-tools input, .champion-tools button {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+}
+.champion-tools input {
+  display: block;
+  margin-top: 7px;
+  padding: 0 14px;
+  background: #080d1e;
+  color: var(--white);
+  font-size: 16px;
+  border: 1px solid #49587b;
+}
+.champion-tools input::placeholder { color: #a7b3ce; font-weight: 450 }
+.champion-tools input:hover { border-color: var(--cyan) }
+.champion-tools button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #221539;
+  background: linear-gradient(165deg, #fff4ad, #ffca60);
+  box-shadow: inset 0 1px #fffbea, inset 0 -3px #c8802e;
+}
+.champion-tools button:disabled { opacity: .7 }
+.champion-tools button:enabled:hover { filter: brightness(1.1) }
+.champion-tools button:active { transform: translateY(1px) }
+.champion [role="alert"] { color: #ffb39e; font-size: 14px }
+@container (max-width: 399px) {
+  .champion-tools { grid-template-columns: minmax(0, 1fr); gap: 11px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .champion-art[data-state="ready"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, #ffebac36 43%, #c7ffff46 51%, transparent 64%);
+    pointer-events: none;
+    animation: champion-shine 1.4s ease-out both;
+  }
+  @keyframes champion-shine {
+    from { transform: translateX(-100%) }
+    to { transform: translateX(100%) }
+  }
+}

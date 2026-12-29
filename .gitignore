@@ -1,0 +1,15 @@
+node_modules
+dist
+.test-results
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Local authoring notes, preview launcher and earlier video export
+/docs/
+/Ouvrir le labo.cmd
+/TrixxLab.mp4

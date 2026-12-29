@@ -1,0 +1,59 @@
+/* Offset the smaller loops to give each object its own rhythm. */
+.bulb-dark, .midnight .bulb-on { opacity: 0 }
+.midnight .bulb-dark { opacity: 1 }
+.bulb-on, .bulb-dark { transition: opacity .32s }
+.bulb-on>ellipse { animation: lamp-glow 8s linear infinite }
+.lamp-dust { opacity: 0; animation: drift-up 5.2s steps(30) infinite }
+@keyframes lamp-glow { 20%,25%,100% { opacity: 1 } 23%,75% { opacity: .56 } }
+@keyframes drift-up {
+  0% { transform: translate(-12px,8px) }
+  20%,64% { opacity: .86 }
+  50% { transform: translate(10px,-60px) }
+  100% { opacity: 0; transform: translate(0,-95px) }
+}
+.lab-fan { transform-origin: 0 0; animation: spin-fan 1.65s steps(33) infinite }
+.turbo .lab-fan { animation-duration: .65s }
+@keyframes spin-fan { to { transform: rotate(360deg) } }
+.lab-led { opacity: 0; animation: led 3s step-end infinite }
+@keyframes led { 43%,60% { opacity: .96 } 51%,68% { opacity: 0 } }
+.desk-breath { animation: breathing 3.2s ease-in-out infinite }
+@keyframes breathing { 0%,100% { opacity: .35 } 55% { opacity: 1 } }
+.lab-key { opacity: 0; animation: strike 1.24s step-end infinite }
+.turbo .lab-key { animation-duration: .4s }
+@keyframes strike { 22%, 62% { opacity: 1 } 38%, 71% { opacity: 0 } }
+.fluid-glow { opacity: .1; animation: fluid-pulse 4s ease-in-out infinite }
+@keyframes fluid-pulse { 50% { opacity: .72 } }
+.fizz { animation: fizz 1.55s steps(11) infinite }
+@keyframes fizz { 70% { opacity: .84 } 100% { opacity: 0; transform: translateY(-26px) } }
+.flask-bubble { opacity: 0; animation: pour 1.4s steps(24) }
+.flask-bubble:nth-child(odd) { animation-name: pop-left }
+@keyframes pour { 15%,65% { opacity: .9 } to { transform: translate(40px,-143px) } }
+@keyframes pop-left { 20%,71% { opacity: .98 } to { transform: translate(-66px,-105px) } }
+.mug-steam { opacity: 0; animation: hot-steam 2.52s steps(24) infinite }
+@keyframes hot-steam {
+  0% { transform: translate(0,0) }
+  25% { opacity: .78; transform: translate(8px,-20px) }
+  50% { transform: translate(-7px,-37px) }
+  75% { transform: translate(6px,-60px) }
+  100% { opacity: 0; transform: translate(-6px,-84px) }
+}
+.mug-heart { opacity: 0; animation: drift-up 1.55s steps(17) 4 }
+.reflected { opacity: .2; animation: ripple 4s steps(13) infinite }
+@keyframes ripple { 0%,100% { opacity: .03 } 50% { opacity: .65; transform: translate(20px,-3px) } }
+.star-bit { opacity: 0; animation: particles 5s steps(48) infinite }
+@keyframes particles {
+  0% { transform: translateY(3px) }
+  22%,80% { opacity: .88 }
+  56% { opacity: .28; transform: translate(9px,-181px) }
+  100% { transform: translate(-6px,-312px) }
+}
+.vine { transform-origin: 1967px 109px; animation: vine 6.1s ease-in-out infinite }
+@keyframes vine { 0%,100% { transform: rotate(-2.2deg) } 50% { transform: rotate(2.2deg) } }
+.duck-parade>div { position: absolute; top: 59%; left: 89%; width: 1.9%; opacity: 0; animation: waddle 3.45s linear }
+.lab-duckling { width: 100%; animation: hop .28s steps(5) infinite alternate }
+@keyframes waddle {
+  0% { left: 89%; top: 59% } 5% {opacity:1} 12%,26% {top: 54%}
+  74% { top: 54% } 83% { top: 58% } 94% { opacity: 1 } 100% {left: 71%;opacity: 0}
+}
+@keyframes hop { to { transform: translateY(-30%) } }
+.lab-paused .lab-world *, .lab-paused .lab-world *::before, .lab-paused .lab-world *::after { animation-play-state: paused !important }
