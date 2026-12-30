@@ -4,7 +4,7 @@
 .lab-stage, .lab-world, .lab-ui, .lab-plate, .studio-fx, .studio-shade { position: absolute; inset: 0 }
 .lab-playfield { position: relative; width: 100%; height: 100%; overflow: clip; isolation: isolate }
 .lab-viewport { position:absolute; inset:0 }
-.lab-world { inset: 50% auto auto 50%; width: min(100%, 1660px); aspect-ratio: 2100/749; transform: translate(-44%,-50%) }
+.lab-world { inset: 50% auto auto 50%; width: min(100%, 1660px); aspect-ratio: 2100/749; transform: translate(-50%,-50%) }
 .lab-plate, .studio-fx { width: 100%; height: 100%; pointer-events: none; user-select: none }
 .lab-plate { transition: filter .65s }
 .midnight .lab-plate { filter: brightness(.67) saturate(.94) hue-rotate(-6deg) }
@@ -13,10 +13,14 @@
   background: linear-gradient(90deg, #050819 1%, #050819fa 16%, #050819de 24%, #050819ad 30%, #05081918 37%, transparent 42%),
     linear-gradient(0deg,#07091b7a,transparent 11%);
 }
-@media (min-width: 1850px) {
-  .lab-stage>.lab-playfield .lab-world { mask-image: linear-gradient(90deg,#000 94%,transparent) }
-}
 @media (min-width: 761px) {
+  /* On narrower screens, make room for the title without moving the monitors
+     independently of the illustration. At full page width the offset is zero. */
+  .lab-stage>.lab-playfield .lab-world {
+    left: calc(50% + min(6%, (var(--page-max) - var(--page-width)) * .35));
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 92%, transparent);
+  }
+  .lab-stage>.lab-playfield .lab-ui { width: min(93.6%, var(--page-max)); margin-inline: auto }
   .hero { height: clamp(377px, 35.6vw, 588px) }
   .hero h1 img { width: min(32.4vw, 466px) }
   .hero-copy p { max-width: min(22em,34vw) }

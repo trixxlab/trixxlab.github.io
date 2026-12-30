@@ -11,6 +11,43 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByText('Offline lab')).toBeVisible()
 })
 
+test('wide screens keep the lab and navigation centered on the project grid', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Desktop layout')
+  await page.evaluate(() => document.fonts.ready)
+  // 1905 leaves room for a classic scrollbar on a 1920px screen.
+  for (const width of [1440, 1600, 1905, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 980 })
+    const layout = await page.evaluate(() => {
+      const bounds = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const grid = bounds('#projects .section-title')
+      const offset = (selector: string) => {
+        const box = bounds(selector)
+        return Math.abs((box.left + box.right - grid.left - grid.right) / 2)
+      }
+      return {
+        scroll: document.documentElement.scrollWidth - innerWidth,
+        grid: Math.abs(grid.left + grid.right - innerWidth),
+        title: Math.abs(bounds('h1 img').left - grid.left),
+        tools: Math.abs(bounds('.lab-tools').right - grid.right),
+        clearance: bounds('.monitor-0').left - bounds('h1 img').right,
+        lab: offset('.lab-world'),
+        nav: offset('header nav'),
+      }
+    })
+    expect(layout.scroll).toBe(0)
+    expect(layout.grid).toBeLessThan(1)
+    expect(layout.title).toBeLessThan(1)
+    expect(layout.clearance).toBeGreaterThan(24)
+    if (width >= 1905) {
+      expect(layout.lab).toBeLessThan(1)
+      expect(layout.nav).toBeLessThan(1)
+      expect(layout.tools).toBeLessThan(1)
+    }
+    await page.locator('.monitor-0').click({ trial: true })
+    await page.locator('.wolf-touch').click({ trial: true })
+  }
+})
+
 test('les trois écrans des deux séries ouvrent leurs fiches', async ({ page, isMobile }) => {
   const screens = page.locator('.lab-monitor')
   const projects = [
