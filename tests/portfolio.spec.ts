@@ -33,7 +33,7 @@ test('Furious Toaster gallery, accessible demo and source links', async({page})=
   await expect(page).toHaveURL(/project-furious-toaster\.html$/)
   const project = page.locator('.project-detail')
   await expect(project.locator('.pd-overview p')).toContainText('reduced effects')
-  await expect(project.getByRole('link',{name:'Open Blood Engine Showcase'})).toHaveAttribute('href','https://trixxlab.github.io/furious-toaster/play.html?showcase=inspect&quality=ultra')
+  await expect(project.getByRole('link',{name:'Open Blood Engine Showcase'})).toHaveAttribute('href','https://trixxlab.github.io/furious-toaster/play.html?showcase=inspect&quality=device')
   await expect(project.locator('.pd-links a:last-child')).toHaveAttribute('href','https://github.com/trixxlab/furious-toaster')
   for (const caption of ['Furious Toaster V6', 'Wireframe', 'Model workshop']) {
     await project.locator('.pd-thumbnails').getByLabel(caption).click()
