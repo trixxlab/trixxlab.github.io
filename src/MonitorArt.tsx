@@ -194,14 +194,64 @@ function Scenery({ lighthouse }: { lighthouse: boolean }) {
   </>
 }
 
+// Side view of the toaster on Breakfast Coast. Keep the nose left of the
+// developer's silhouette, which overlaps the right side of the centre screen.
+function Toaster() {
+  const dusk = useId()
+  return <g shapeRendering="crispEdges">
+    <defs>
+      <linearGradient id={dusk} x2="0" y2="1">
+        <stop stopColor="#181155"/><stop offset=".6" stopColor="#763baf"/><stop offset="1" stopColor="#ff7591"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 0h205v76H0Z" fill={'url(#' + dusk + ')'}/>
+    <path d={sky} opacity=".7" stroke="#8dcaff" strokeWidth="2"/>
+    <path d="M110 19h6v-5h19v5h6v7h7v10h-5v5h-9v5h-22v-5h-7V27h5Z" fill="#ffe1be"/>
+    <path d="M117 25h5v-5h10v5h5v10h-5v5h-10v-5h-5Z" fill="#ffb132"/>
+    <path d="M121 26h6v4h-6Z" fill="#fff49c"/>
+    <path d="M0 58h13v-8h14v9h24v7h52v-6h36V48h8V36h14v17h16v7h14V45h14v34H0Z" fill="#36246f"/>
+    <path d="M0 73h205v12H0Z" fill="#0961ac"/>
+    <path d="M0 75h205m-73 5h19m4 0h7M9 80h14" stroke="#43d2ed" strokeWidth="3"/>
+    <path d="M15 83V51h-5V39H4v-6h12v6h6v-7h9v6h-5v5h-5v40Zm153 0V37h-8v6h-5V31h11v-6h-7v-6h11v6h7v-7h13v7h-8v6h13v10h-7v-5h-12v47Z" fill="#18184d"/>
+    <path d="M0 84h205v50H0Z" fill="#211739"/>
+    <path d="M0 86h205" stroke="#b485df" strokeWidth="3"/>
+    <path d="M0 121h270" stroke="#fff0b0" strokeWidth="5" strokeDasharray="30 26" className="ma-road"/>
+    <path d="M32 108h104" stroke="#090e24" strokeWidth="6"/>
+    <g className="ma-toaster">
+      <path d="M35 81H10l8 6H2l12 6h21Z" fill="#ff6936"/>
+      <path d="M34 85H21l3 4h10Z" fill="#ffed6c"/>
+      <path d="M36 64V49H22v-7h31v7H43v15ZM54 61V36H49v-7" stroke="#121633" fill="none" strokeWidth="5"/>
+      <path d="M22 44h30M54 57V36H49v-7" stroke="#c3ffff" fill="none" strokeWidth="3"/>
+      <path d="M43 23h12v10H43Z" fill="#fd3565"/>
+      <path d="M49 22v-6h9v6Z" fill="#87f462"/>
+      {[65,95].map((x,i) => <g key={x} transform={'translate(' + x + ' ' + (i ? 40 : 35) + ')'}>
+        <path d="M0 24V10h-4V3h5v-4h18v4h5v7h-4v14Z" fill="#fcb347" stroke="#692139" strokeWidth="4"/>
+        <path d="M4 20V6h12v14Z" fill="#ffe59e"/>
+      </g>)}
+      <path d="M32 95V65h6v-8h85v6h7v25h7v9H35Z" fill="#0ac9be" stroke="#0c1230" strokeWidth="6"/>
+      <path d="M38 61h86M30 93h107" stroke="#edf9ff" strokeWidth="6"/>
+      <path d="M36 67h84M36 86h62" stroke="#58fff5" strokeWidth="4"/>
+      <path d="M35 74h6v11h-6Zm86-6h12v7h-12Z" fill="#ff4166"/>
+      <path d="M119 77h12v7h-12Z" fill="#ffed85"/>
+      <path d="M75 73h5v-5h12v5h4v11h-4v5H80v-5h-5Z" fill="#e72f61"/>
+      <path d="M85 70h7l-6 7h7L81 88l3-8h-6Z" fill="#fff37e"/>
+    </g>
+    {[55,113].map(x => <g key={x} transform={'translate(' + x + ' 96)'}>
+      <path d="M-14-8h6v-6H8v6h6V8H8v6H-8V8h-6Z" fill="#fb63b1" stroke="#161135" strokeWidth="4"/>
+      <path d="M-7-10H7v4H-7ZM-10-6h4v5h-4Z" fill="#ffb8df"/>
+      <path d="M-5-5H5V5H-5Z" fill="#27304c"/>
+    </g>)}
+  </g>
+}
+
 const sky = rows.map(i => 'M' + (i*37%160) + ' ' + (i*23%79) + 'h2').join('')
 
 export default function MonitorArt({ name, boost }: { name: string; boost: boolean }) {
-  const wide = name === 'cad2glb' || name === 'sovereign-caldera-grove'
+  const wide = name === 'cad2glb' || name === 'sovereign-caldera-grove' || name === 'furious-toaster'
   return <svg className={'monitor-art' + (boost ? ' ma-boost' : '')} aria-hidden="true"
     viewBox={wide ? '0 0 205 134' : '0 0 165 130'} preserveAspectRatio="none">
     <path d={sky} opacity=".5" stroke="#4edbff" strokeWidth="2"/>
-    {name === 'cad2glb' ? <Model/> : name === 'superaligned' ? <Memory/> :
+    {name === 'furious-toaster' ? <Toaster/> : name === 'cad2glb' ? <Model/> : name === 'superaligned' ? <Memory/> :
       name === 'last-light-engine' || name === 'sovereign-caldera-grove' ?
         <Scenery lighthouse={name === 'last-light-engine'}/> :
         <Editor sound={name === 'larsen'}/>}

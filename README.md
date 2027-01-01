@@ -27,6 +27,6 @@ Open tabs also check GitHub every four minutes while visible. If GitHub is unava
 
 ## Credits
 
-The project galleries include material from [Larsen](https://github.com/trixxlab/Larsen), [Quackstage](https://github.com/trixxlab/quackstage) and [The Last Light](https://github.com/trixxlab/last-light-engine). The lab uses Inter, Space Grotesk, IBM Plex Mono, Jersey 10, Lucide and GitHub Octicons. The downloadable sprite pack includes its own license.
+The project galleries include material from [Furious Toaster](https://github.com/trixxlab/furious-toaster), [Larsen](https://github.com/trixxlab/Larsen), [Quackstage](https://github.com/trixxlab/quackstage) and [The Last Light](https://github.com/trixxlab/last-light-engine). The lab uses Inter, Space Grotesk, IBM Plex Mono, Jersey 10, Lucide and GitHub Octicons. The downloadable sprite pack includes its own license.
 
 The background loop is an edit of *Pixel Drift* supplied by TrixxLab. The wolf greeting and howl were made with Sound. The lab, interface and puzzle effects use Web Audio.

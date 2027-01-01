@@ -16,7 +16,11 @@ const objects: {id: Secret; label: string; hit: Area}[] = [
   { id: 'moon', label: 'Look at the moon', hit: [1394, 0, 126, 117] },
 ]
 const monitors:Area[] = [[772,263,164,135],[956,263,212,131],[1313,266,156,132]]
-const programs = ['quackstage', 'cad2glb', 'larsen', 'superaligned', 'sovereign-caldera-grove', 'last-light-engine']
+const programs = [
+  'quackstage', 'furious-toaster', 'larsen',
+  'superaligned', 'sovereign-caldera-grove', 'last-light-engine',
+  'bloodytube', 'cad2glb',
+]
 const accessKey = 'trixxlab:circuit-access:v1'
 const collection = 'trixxlab:souvenirs:v1'
 
@@ -211,8 +215,9 @@ function Studio({ repos, open, play, audio }: Omit<LabProps,'explore'|'offline'>
     const rank = (name:string) => programs.includes(name) ? programs.indexOf(name) : programs.length
     return rank(a.name.toLowerCase()) - rank(b.name.toLowerCase())
   })
-  const total = Math.max(1, Math.ceil(sorted.length / 3))
-  const slides = monitors.map((_,i) => sorted[((page%total)*3 + i) % sorted.length])
+  const total = Math.max(1, Math.ceil(sorted.length / monitors.length))
+  const pageOf = (index: number) => sorted.slice(index * monitors.length, (index + 1) * monitors.length)
+  const slides = pageOf(page % total)
   const gaze = talking || showReward ? 'right'
     : ['lamp','coffee','screen0','screen1'].includes(hover || active || '') ? 'left'
     : (hover || active) ? 'right' : ''
@@ -239,8 +244,9 @@ function Studio({ repos, open, play, audio }: Omit<LabProps,'explore'|'offline'>
         alt="A developer codes by the city lights beside a holographic wolf."/>
       <City night={night} meteor={meteor} aurora={won}/>
       <div className="studio-shade"/>
-      {slides.map((repo,i) => {
-        if (!repo) return null
+      {slides.map((repo,index) => {
+        // Give a single remaining project the wide screen, without replaying earlier links.
+        const i = slides.length === 1 ? 1 : index
         const info = projectInfo(repo)
         return <button key={repo.name + i} type="button" className={'lab-monitor monitor-' + i}
           aria-label={'Screen ' + (i+1) + ' · Open ' + info.title} aria-haspopup="dialog"
@@ -319,7 +325,7 @@ function Studio({ repos, open, play, audio }: Omit<LabProps,'explore'|'offline'>
             setPage(next)
             pan('screens')
             clearPanels()
-            notify(sorted.slice(next*3, next*3+3).map(r => projectInfo(r).title).join(' · '))
+            notify(pageOf(next).map(r => projectInfo(r).title).join(' · '))
           }}><Monitor size={16}/><span>Screens</span> <b>{page%total+1}/{total}</b><RefreshCw size={12}/></button>}
         <button className="secret-game" title={won ? 'Show my reward' : 'Reveal hidden objects'} data-cue={won ? 'secret':'screen'}
           aria-pressed={won ? showReward : hints} onClick={() => {

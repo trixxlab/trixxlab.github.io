@@ -1,6 +1,43 @@
 {
   "repos": [
     {
+      "name": "furious-toaster",
+      "description": "An arcade chase on doughnut wheels. Drive a toaster, demolish a city and inspect 103 procedural models in the Blood Engine Showcase. WebAssembly and WebGL 2.",
+      "url": "https://github.com/trixxlab/furious-toaster",
+      "homepage": "https://trixxlab.github.io/furious-toaster/",
+      "language": "JavaScript",
+      "topics": [
+        "blood",
+        "browser-game",
+        "game-physics",
+        "procedural-generation",
+        "webassembly",
+        "webgl2"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2027-01-01T18:23:54Z",
+      "pushedAt": "2027-01-01T18:24:18Z",
+      "archived": false,
+      "fork": false,
+      "defaultBranch": "main"
+    },
+    {
+      "name": "bloodytube",
+      "description": "YouTube and YouTube Music in one small, fast app for Mac, Android and Linux. Written in Blood.",
+      "url": "https://github.com/trixxlab/bloodytube",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2027-01-01T18:19:50Z",
+      "pushedAt": "2027-01-01T18:19:39Z",
+      "archived": false,
+      "fork": true,
+      "defaultBranch": "main"
+    },
+    {
       "name": "Larsen",
       "description": "Free, open-source metal rhythm game. Twelve original songs, battle mode, chart editor, and import your own MP3s.",
       "url": "https://github.com/trixxlab/Larsen",
@@ -76,7 +113,7 @@
       "language": "C++",
       "topics": [],
       "stars": 0,
-      "forks": 0,
+      "forks": 1,
       "updatedAt": "2026-12-26T16:35:20Z",
       "pushedAt": "2026-12-26T17:02:15Z",
       "archived": false,
@@ -111,6 +148,76 @@
     }
   ],
   "activity": [
+    {
+      "type": "release",
+      "repo": "furious-toaster",
+      "url": "https://github.com/trixxlab/furious-toaster/releases/tag/v6.0.0",
+      "date": "2027-01-01T18:24:18Z",
+      "title": "Furious Toaster V6 · Blood Engine Showcase",
+      "ref": "v6.0.0",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "furious-toaster",
+      "url": "https://github.com/trixxlab/furious-toaster/commit/3d275592a12717757833a031d83af4b985082fc6",
+      "date": "2027-01-01T18:23:38Z",
+      "title": "Release Furious Toaster V6 with the Blood Engine Showcase",
+      "ref": "3d27559",
+      "author": "trixxlab",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "bloodytube",
+      "url": "https://github.com/trixxlab/bloodytube/commit/5fb981f2f8e0a5dbde70b3c9357b41536a1724cc",
+      "date": "2027-01-01T12:45:00Z",
+      "title": "Play the intro with sound on the front page",
+      "ref": "5fb981f",
+      "author": "harshabuddala",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "bloodytube",
+      "url": "https://github.com/trixxlab/bloodytube/commit/73c17ea51aa4fda3d2e64df1c3c7be7d2dd06078",
+      "date": "2027-01-01T12:27:00Z",
+      "title": "Link the intro as a download",
+      "ref": "73c17ea",
+      "author": "harshabuddala",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "bloodytube",
+      "url": "https://github.com/trixxlab/bloodytube/commit/2fad41e0cdc420c7c0ea51fc4a713f5dd93cf72e",
+      "date": "2027-01-01T12:24:31Z",
+      "title": "Show the intro and restyle the pictures to match it",
+      "ref": "2fad41e",
+      "author": "harshabuddala",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "bloodytube",
+      "url": "https://github.com/trixxlab/bloodytube/commit/b792cce5d375a42f2e9e2f323fae8f16b1a2599f",
+      "date": "2027-01-01T07:38:59Z",
+      "title": "Open source BloodyTube for Mac, Android and Linux",
+      "ref": "b792cce",
+      "author": "harshabuddala",
+      "state": ""
+    },
+    {
+      "type": "commit",
+      "repo": "bloodytube",
+      "url": "https://github.com/trixxlab/bloodytube/commit/24fae0cda3772b81469cb4bc0c2e37d81b127070",
+      "date": "2026-12-31T06:25:38Z",
+      "title": "Add the install instructions",
+      "ref": "24fae0c",
+      "author": "harshabuddala",
+      "state": ""
+    },
     {
       "type": "commit",
       "repo": "Larsen",
@@ -522,5 +629,6 @@
       "state": ""
     }
   ],
-  "syncedAt": "2026-12-29T09:25:10.341Z"
+  "syncedAt": "2027-01-01T18:24:45.538Z",
+  "releasesCheckedAt": "2027-01-01T18:24:45.538Z"
 }

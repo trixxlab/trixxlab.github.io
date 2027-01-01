@@ -11,6 +11,7 @@ import { CopyButton, Modal, projectInfo, When } from './ui'
 import './projectDetail.css'
 
 const demoLabels = new Map([
+  ['furious-toaster', 'Play Furious Toaster'],
   ['larsen', 'Play Larsen'],
   ['last-light-engine', 'Watch film'],
   ['quackstage', 'Explore Quackstage'],
@@ -24,6 +25,11 @@ const upstream = new Map([
 type Shot = { src: string; caption: string; alt: string }
 
 const screenshots = new Map<string, Shot[]>([
+  ['furious-toaster', [
+    { src: './img/toaster-poster.jpg', caption: 'Furious Toaster V6', alt: 'The toaster leans into a bend on pink doughnut wheels.' },
+    { src: './img/toaster-wire.jpg', caption: 'Wireframe', alt: 'The Blood Engine Showcase reveals the triangle edges of a frozen chase.' },
+    { src: './img/toaster-workshop.jpg', caption: 'Model workshop', alt: 'The procedural workshop shows the car mesh, triangle count and four detail levels.' },
+  ]],
   ['larsen', [
     { src: './img/concert-en.webp', caption: 'On stage', alt: 'Colored notes approach the frets as the band plays beneath a dragon skeleton.' },
     { src: './img/battle-en.webp', caption: 'Battle mode', alt: 'Two guitar necks face off in a battle against Octo Diva.' },
@@ -74,7 +80,7 @@ function Gallery({ info }: { info: ReturnType<typeof projectInfo> }) {
   const start = useRef<{ id: number; x: number; y: number } | null>(null)
   const swiped = useRef(false)
   const shots = [
-    { src: info.cover, caption: 'Cover art', alt: info.title + ' pixel art cover' },
+    { src: info.cover, caption: 'Cover art', alt: info.coverAlt },
     ...(screenshots.get(info.key) ?? []),
   ]
   const count = shots.length
@@ -178,7 +184,7 @@ export function ProjectModal({ repo, data, now, close, open }: ProjectProps) {
   const release = events.find(item => item.type === 'release')
   const demo = demoLabels.get(info.key) ?? 'Project site'
   const source = repo.fork && upstream.get(info.key)
-  const isMedia = info.key === 'larsen' || info.key === 'last-light-engine'
+  const isMedia = info.key === 'larsen' || info.key === 'last-light-engine' || info.key === 'furious-toaster'
   const updates = events.filter((item, i) => events.findIndex(other => other.type === item.type) === i)
   useEffect(() => {
     article.current?.closest('dialog')?.scrollTo(0, 0)
@@ -207,12 +213,15 @@ export function ProjectModal({ repo, data, now, close, open }: ProjectProps) {
             </a>
           </div>
           {info.detail && <p>{info.detail}</p>}
+          {info.showcase && <a className="pd-showcase" target="_blank" rel="noreferrer" href={info.showcase}>
+            Open Blood Engine Showcase <ArrowUpRight size={16}/>
+          </a>}
           <div className="pd-tags">{info.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         </section>
       </div>
       <div className="pd-repository">
         <div className="pd-meta">
-          {repo.language && <span><GitBranch size={16}/>{repo.language}</span>}
+          {info.language && <span><GitBranch size={16}/>{info.language}</span>}
           <a href={repo.url + '/stargazers'} target="_blank" rel="noreferrer"><Star size={16}/>{repo.stars} {repo.stars === 1 ? 'star' : 'stars'}</a>
           <a href={repo.url + '/forks'} target="_blank" rel="noreferrer"><GitFork size={16}/>{repo.forks} {repo.forks === 1 ? 'fork' : 'forks'}</a>
         </div>

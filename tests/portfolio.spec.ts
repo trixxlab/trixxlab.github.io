@@ -9,6 +9,10 @@ test.beforeEach(async({page})=>{
 
 test('spotlight, saved projects and compact view survive a reload', async({page})=>{
   const stage = page.locator('.showcase')
+  await expect(stage.locator('h3')).toHaveText('Furious Toaster')
+  await expect(stage.locator('.spot-demo')).toHaveAttribute('href','https://trixxlab.github.io/furious-toaster/')
+  await stage.getByLabel('Next spotlight').click()
+  await expect(stage.locator('h3')).toHaveText('Larsen')
   await stage.getByLabel('Next spotlight').click()
   await expect(stage.locator('h3')).toHaveText('Quackstage')
   await stage.getByLabel('Save Quackstage',{exact:true}).click()
@@ -22,6 +26,19 @@ test('spotlight, saved projects and compact view survive a reload', async({page}
   await page.getByRole('button',{name:'Show all', exact:true}).click()
   await page.getByLabel('Grid view').click()
   await expect(page.locator('.work-grid article')).toHaveCount(snapshot.repos.length)
+})
+
+test('Furious Toaster gallery, accessible demo and source links', async({page})=>{
+  await page.getByLabel('Preview Furious Toaster').click()
+  await expect(page).toHaveURL(/project-furious-toaster\.html$/)
+  const project = page.locator('.project-detail')
+  await expect(project.locator('.pd-overview p')).toContainText('reduced effects')
+  await expect(project.getByRole('link',{name:'Open Blood Engine Showcase'})).toHaveAttribute('href','https://trixxlab.github.io/furious-toaster/play.html?showcase=inspect&quality=ultra')
+  await expect(project.locator('.pd-links a:last-child')).toHaveAttribute('href','https://github.com/trixxlab/furious-toaster')
+  for (const caption of ['Furious Toaster V6', 'Wireframe', 'Model workshop']) {
+    await project.locator('.pd-thumbnails').getByLabel(caption).click()
+    await expect.poll(()=>project.locator('.pd-photo img').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0)
+  }
 })
 
 test('quick search, photo gallery and switching projects keep a single history entry', async({page,isMobile})=>{

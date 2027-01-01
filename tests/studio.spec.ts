@@ -48,14 +48,16 @@ test('wide screens keep the lab and navigation centered on the project grid', as
   }
 })
 
-test('les trois écrans des deux séries ouvrent leurs fiches', async ({ page, isMobile }) => {
+test('les trois séries ouvrent chaque fiche une seule fois', async ({ page, isMobile }) => {
   const screens = page.locator('.lab-monitor')
   const projects = [
-    ['quackstage', 'cad2glb', 'larsen'],
+    ['quackstage', 'furious-toaster', 'larsen'],
     ['superaligned', 'sovereign-caldera-grove', 'last-light-engine'],
+    ['bloodytube', 'cad2glb'],
   ]
-  for (const series of projects) {
-    await expect(screens).toHaveCount(3)
+  for (const [index, series] of projects.entries()) {
+    await expect(page.locator('.switch-program b')).toHaveText((index+1) + '/' + projects.length)
+    await expect(screens).toHaveCount(series.length)
     for (const [i, slug] of series.entries()) {
       await activate(screens.nth(i), isMobile)
       await expect(page).toHaveURL('/project-' + slug + '.html')
@@ -65,7 +67,7 @@ test('les trois écrans des deux séries ouvrent leurs fiches', async ({ page, i
     }
     await activate(page.getByLabel('Switch screen projects'), isMobile)
   }
-  await expect(screens.first()).toHaveAccessibleName(/Quackstage/)
+  await expect(page.locator('.monitor-1')).toHaveAccessibleName(/Furious Toaster/)
 })
 
 test('cinq objets distincts révèlent le cadeau, conservé après rechargement', async ({ page, isMobile }) => {
@@ -124,6 +126,7 @@ test('pause persistante et préférence système de réduction des mouvements', 
   await expect(studio).toHaveClass(/lab-paused/)
   await expect(page.locator('.lab-world')).toHaveCSS('position','absolute')
   await expect(page.locator('.hand')).toHaveCSS('animation-play-state','paused')
+  await expect(page.locator('.ma-toaster')).toHaveCSS('animation-play-state','paused')
   await activate(page.getByLabel('Talk to the wolf'), isMobile)
   await expect(page.locator('.studio-dialogue')).toHaveCSS('opacity','1')
   await page.reload()
@@ -132,6 +135,8 @@ test('pause persistante et préférence système de réduction des mouvements', 
   await expect(studio).not.toHaveClass(/lab-paused/)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(studio).toHaveClass(/lab-still/)
+  await expect(page.locator('.ma-toaster')).toHaveCSS('animation-name','none')
+  await expect(page.locator('.ma-road')).toHaveCSS('animation-name','none')
 })
 
 test('vue immersive, cycles animés et navigation au clavier ou au toucher', async ({ page, isMobile }) => {
@@ -143,7 +148,7 @@ test('vue immersive, cycles animés et navigation au clavier ou au toucher', asy
   const names = await world.evaluate(e => e.getAnimations({subtree:true})
     .filter(a => a.playState === 'running').map(a => (a as CSSAnimation).animationName))
   expect(names).toEqual(expect.arrayContaining(['wolf-idle','typing','dev-looks','city-taxi',
-    'ma-type','ma-rotate','ma-wave','fizz','spin-fan','hot-steam','ripple']))
+    'ma-type','ma-road','ma-suspension','ma-wave','fizz','spin-fan','hot-steam','ripple']))
   if (isMobile) {
     const viewport = lab.locator('.lab-viewport')
     const start = await viewport.evaluate(el => el.scrollLeft)

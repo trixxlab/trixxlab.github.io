@@ -2,6 +2,7 @@ import type { Repo } from './github'
 
 // Keep the showcase and the project viewer in the same order, even after a refresh.
 const hues = new Map([
+  ['furious-toaster', '#64f0d7'],
   ['larsen', '#ff9db7'],
   ['quackstage', '#ffdb78'],
   ['last-light-engine', '#9edbff'],
@@ -30,7 +31,23 @@ export const projects: Record<string, {
   detail: string
   tags: string[]
   demo?: string
+  showcase?: string
+  language?: string
+  cover?: string
+  coverAlt?: string
 }> = {
+  'furious-toaster': {
+    title: 'Furious Toaster',
+    category: 'Arcade racing',
+    summary: 'Outrun the chicken police on doughnut wheels. Aim at a bakery and watch it fall apart, floor by floor.',
+    detail: 'Press B to freeze a crash, fly through the wreckage or rebuild any of the 103 models generated in Blood. Test your browser against 1,000 police chickens. Flashing lights and fast movement are present. You can choose reduced effects before starting.',
+    tags: ['Blood 0.0.30', 'WebAssembly', 'WebGL 2'],
+    language: 'Blood',
+    demo: 'https://trixxlab.github.io/furious-toaster/',
+    showcase: 'https://trixxlab.github.io/furious-toaster/play.html?showcase=inspect&quality=ultra',
+    cover: './img/furious-toaster.jpg',
+    coverAlt: 'A turquoise toaster speeds past a collapsing bakery on Breakfast Coast.',
+  },
   larsen: {
     title: 'Larsen',
     category: 'Rhythm game',

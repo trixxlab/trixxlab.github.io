@@ -28,7 +28,7 @@ try {
     const file = repo ? projectPath(name).slice(2) : 'index.html'
     const url = absolute(repo ? file : '')
     const title = info ? info.title + ' — TrixxLab' : 'TrixxLab — Indie games, creative tools & animation'
-    const description = info ? info.summary : 'Play Larsen, try Quackstage for Godot and watch The Last Light. Explore creative projects and follow the latest TrixxLab releases on GitHub.'
+    const description = info ? info.summary : 'Play Furious Toaster and Larsen, try Quackstage for Godot and watch The Last Light. Follow the latest TrixxLab releases on GitHub.'
     const image = absolute(repo ? 'partage-' + info.key + '.jpg' : 'partage.jpg?v=3')
     const sharing = [
       '<title>' + escape(title) + '</title>',

@@ -3,13 +3,15 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Box, Braces, ChevronDown
 import GitHub from '@primer/octicons-react/MarkGithubIcon'
 import type { Repo } from './github'
 import { PixelFolder, When, projectInfo, projectPath } from './ui'
-import { hueFor, orderedProjects } from './projects'
+import { hueFor, orderedProjects, projects } from './projects'
 import './catalog.css'
 
 const demos = new Map([
+  ['furious-toaster', 'Play Furious Toaster'],
   ['larsen', 'Play Larsen'], ['quackstage', 'Try Quackstage'], ['last-light-engine', 'Watch film'],
 ])
 const icons = new Map([
+  ['furious-toaster', Gamepad2],
   ['larsen', Gamepad2], ['last-light-engine', Clapperboard], ['quackstage', Braces],
   ['sovereign-caldera-grove', Box], ['cad2glb', Cuboid], ['superaligned', Cpu],
 ])
@@ -120,7 +122,7 @@ function Card({repo,now,open,...rest}:Actions & {repo:Repo;now:number}) {
       <p>{info.summary}</p>
     </div>
     <div className="work-foot">
-      <span>{repo.language || info.tags[0] || info.category}</span>
+      <span>{info.language || info.tags[0] || info.category}</span>
       <span title="Stars"><Star size={14}/>{repo.stars}</span>
       <span title="Forks"><GitFork size={14}/>{repo.forks}</span>
       <When date={repo.pushedAt} now={now}/>
@@ -166,7 +168,7 @@ export default function Catalog({ repos, now, open, expanded, setExpanded }: {
         setExpanded(!expanded);setQuery('');setPinned(false)
       }}>{expanded ? <><ArrowLeft size={17}/>Spotlight</> : <>All projects <ArrowRight size={18}/></>}</button>
     </div>
-    {!expanded && !!repos.length && <Spotlight {...actions} repos={orderedProjects(repos).slice(0,6)}/>}
+    {!expanded && !!repos.length && <Spotlight {...actions} repos={orderedProjects(repos).slice(0,Object.keys(projects).length)}/>}
     {expanded && <>
       <div className="catalog-tools">
         <div className="search">

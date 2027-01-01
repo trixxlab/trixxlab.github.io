@@ -31,7 +31,11 @@
 .ma-fire { filter: drop-shadow(0 0 6px #ff9a19); }
 .ma-smoke { animation: ma-smoke calc(var(--ma-t) * 1.2) steps(6) infinite; }
 .ma-snow { animation: ma-snow calc(var(--ma-t) * 3) steps(23) infinite; }
+.ma-road { animation: ma-road calc(var(--ma-t) * .85) linear infinite; }
+.ma-toaster { animation: ma-suspension calc(var(--ma-t) * .72) steps(2) infinite alternate; }
 
+@keyframes ma-road { to { stroke-dashoffset: 56; } }
+@keyframes ma-suspension { to { transform: translateY(-2px); } }
 @keyframes ma-type { to { transform: translateY(-112px); } }
 @keyframes ma-caret { 60%,100% { opacity: 0; } }
 @keyframes ma-bob { to { transform: translateY(4px); } }

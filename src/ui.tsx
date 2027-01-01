@@ -23,7 +23,10 @@ export function projectInfo(repo: Repo) {
     detail: info?.detail,
     tags: info?.tags ?? repo.topics.slice(0, 4),
     demo: info?.demo ?? repo.homepage,
-    cover: info ? './img/' + name + '.webp' : './img/labo-mobile.webp',
+    showcase: info?.showcase,
+    language: info?.language ?? repo.language,
+    cover: info?.cover ?? (info ? './img/' + name + '.webp' : './img/labo-mobile.webp'),
+    coverAlt: info?.coverAlt ?? (info?.title ?? repo.name) + ' pixel art cover',
     category: info?.category ?? (repo.fork ? 'Fork' : repo.language || 'Project'),
   }
 }
