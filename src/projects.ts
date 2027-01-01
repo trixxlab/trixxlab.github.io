@@ -40,7 +40,7 @@ export const projects: Record<string, {
     title: 'Furious Toaster',
     category: 'Arcade racing',
     summary: 'Outrun the chicken police on doughnut wheels. Aim at a bakery and watch it fall apart, floor by floor.',
-    detail: 'Open Showcase to freeze a crash, fly through the wreckage or rebuild any of the 103 models generated in Blood. Android automatically uses lighter graphics. Tap FX to measure your frame rate. Flashing lights and fast movement are present. You can choose reduced effects before starting.',
+    detail: 'Race for coins to unlock cars, paint and perks. Listen to five original tracks in the garage jukebox. Open Showcase to inspect the 108 models generated in Blood. Android has adjustable touch controls. Flashing lights and fast movement are present. You can choose reduced effects before starting.',
     tags: ['Blood 0.0.30', 'WebAssembly', 'WebGL 2'],
     language: 'Blood',
     demo: 'https://trixxlab.github.io/furious-toaster/',
